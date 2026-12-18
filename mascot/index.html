@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shack: Mascot Concepts v0.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Archivo+Black&family=Inter:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root{--blk:#111;--yel:#ffc414;--coral:#ec6a58;--cream:#fbf3e4;--purple:#5b3fd1;--ink:#1b1b1b;--mute:#7d776c;--note:#2f5bd3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:48px 28px 100px}
+  .label{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--mute);font-weight:800}
+  h1{font-family:'Archivo Black';font-size:58px;line-height:.95;margin:8px 0 14px;letter-spacing:-1px}
+  h2{font-family:'Archivo Black';font-size:28px;margin:0 0 6px}
+  h3{margin:0 0 6px;font-size:18px}
+  p,li{line-height:1.55;font-size:15px}
+  .lead{font-size:18px;max-width:840px}
+  .mark{background:linear-gradient(transparent 55%,var(--yel) 55%);padding:0 3px}
+  .sec{margin-top:64px}
+  .rule{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px;display:flex;align-items:baseline;gap:12px}
+  .num{font-family:'Archivo Black';font-size:14px;background:var(--ink);color:var(--cream);border-radius:4px;padding:3px 8px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:950px){.grid3,.grid2{grid-template-columns:1fr}}
+  .card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:20px;box-shadow:5px 6px 0 rgba(0,0,0,.15);position:relative}
+  .card.rec{background:#fff7d6;border-width:3px}
+  .badge{position:absolute;top:-14px;right:16px;background:var(--coral);color:#fff;font-weight:800;font-size:12px;border:2px solid var(--ink);border-radius:99px;padding:4px 12px}
+  .art{background:var(--blk);border-radius:10px;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;margin-bottom:14px;overflow:hidden;position:relative}
+  .art.y{background:var(--yel)}
+  .art.c{background:var(--coral)}
+  .pros{font-size:14px}
+  .pros b{display:inline-block;width:62px}
+  .note{font-family:Kalam;color:var(--note);font-size:16px}
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;background:var(--blk);color:#fff;border-radius:18px;padding:34px;
+    background-image:repeating-linear-gradient(45deg,var(--yel) 0 14px,var(--blk) 14px 28px);background-size:100% 14px;background-repeat:no-repeat;background-position:0 100%}
+  @media(max-width:950px){.hero{grid-template-columns:1fr}}
+  .hero h2{font-size:52px;line-height:.9;color:var(--yel);margin:6px 0 10px}
+  .hero .script{font-family:Pacifico;color:var(--coral);font-size:26px;transform:rotate(-4deg);display:inline-block}
+  .hero p{color:#ddd}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{border:1.5px solid var(--yel);color:var(--yel);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+  .poses{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media(max-width:950px){.poses{grid-template-columns:repeat(2,1fr)}}
+  .pose{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px;text-align:center}
+  .pose .art{margin-bottom:8px}
+  .pose b{display:block;font-size:14px}
+  .pose span{font-size:12px;color:var(--mute)}
+  table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);font-size:14px}
+  th,td{border:1px solid #c9c1b2;padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--ink);color:var(--cream);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+  .tiers{display:flex;gap:14px;flex-wrap:wrap}
+  .tier{flex:1;min-width:200px;border:2px solid var(--ink);border-radius:12px;padding:14px;background:#fff}
+  .tier .art{aspect-ratio:4/3}
+  .sw{display:flex;gap:10px;flex-wrap:wrap}
+  .sw div{width:120px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff;font-size:12px;font-weight:700}
+  .sw i{display:block;height:56px}
+  .sw span{display:block;padding:6px 8px}
+  footer{margin-top:70px;border-top:1.5px solid var(--ink);padding-top:14px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<!-- reusable SVG parts -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Bull head (rubber-hose style, matches current logo silhouette) -->
+    <g id="bullhead">
+      <path d="M-62,-38 C-95,-48 -112,-78 -104,-104 C-92,-80 -72,-66 -48,-62 Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M62,-38 C95,-48 112,-78 104,-104 C92,-80 72,-66 48,-62 Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-70,-30 C-92,-28 -100,-14 -92,-4 C-82,4 -66,-2 -58,-10 Z" fill="#fff" stroke="#111" stroke-width="5"/>
+      <path d="M70,-30 C92,-28 100,-14 92,-4 C82,4 66,-2 58,-10 Z" fill="#fff" stroke="#111" stroke-width="5"/>
+      <path d="M-58,-62 C-30,-78 30,-78 58,-62 C70,-30 62,10 44,40 C30,62 -30,62 -44,40 C-62,10 -70,-30 -58,-62 Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="40" rx="42" ry="26" fill="#f3c1b5" stroke="#111" stroke-width="5"/>
+      <ellipse cx="-15" cy="40" rx="6" ry="8" fill="#111"/><ellipse cx="15" cy="40" rx="6" ry="8" fill="#111"/>
+    </g>
+    <g id="eyes-open">
+      <ellipse cx="-22" cy="-22" rx="10" ry="14" fill="#111"/><ellipse cx="22" cy="-22" rx="10" ry="14" fill="#111"/>
+      <circle cx="-19" cy="-27" r="4" fill="#fff"/><circle cx="25" cy="-27" r="4" fill="#fff"/>
+    </g>
+    <g id="shades">
+      <path d="M-58,-36 H58 L54,-26 C50,-4 24,-4 12,-20 H-12 C-24,-4 -50,-4 -54,-26 Z" fill="#ec6a58" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-48,-30 C-46,-14 -26,-12 -18,-26 Z M48,-30 C46,-14 26,-12 18,-26 Z" fill="#111"/>
+    </g>
+    <g id="ring"><circle cx="0" cy="62" r="12" fill="none" stroke="#ffc414" stroke-width="6"/></g>
+    <!-- Body: black Shack tee, rubber hose limbs -->
+    <g id="body">
+      <path d="M-48,60 C-60,120 -56,150 -50,170 H50 C56,150 60,120 48,60 Z" fill="#111" stroke="#111" stroke-width="5"/>
+      <text x="0" y="128" text-anchor="middle" font-family="Archivo Black" font-size="20" fill="#ffc414">SHACK</text>
+      <path d="M-30,170 C-32,200 -34,220 -36,238" stroke="#111" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M30,170 C32,200 34,220 36,238" stroke="#111" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M-66,236 C-66,222 -14,222 -12,240 C-12,250 -66,250 -66,236 Z" fill="#ec6a58" stroke="#111" stroke-width="5"/>
+      <path d="M66,236 C66,222 14,222 12,240 C12,250 66,250 66,236 Z" fill="#ec6a58" stroke="#111" stroke-width="5"/>
+      <path d="M-64,246 H-14 M14,246 H64" stroke="#fff" stroke-width="5"/>
+    </g>
+    <g id="spatula">
+      <path d="M0,0 L0,-70" stroke="#6b4a2b" stroke-width="10" stroke-linecap="round"/>
+      <rect x="-22" y="-112" width="44" height="46" rx="5" fill="#d9d9d9" stroke="#111" stroke-width="5"/>
+      <path d="M-12,-104 V-74 M0,-104 V-74 M12,-104 V-74" stroke="#111" stroke-width="3"/>
+    </g>
+    <g id="glove"><circle r="15" fill="#fff" stroke="#111" stroke-width="5"/><path d="M-6,-12 V-2 M2,-13 V-2" stroke="#111" stroke-width="3"/></g>
+    <!-- Patty -->
+    <g id="patty">
+      <path d="M-90,-10 C-96,-34 -60,-44 0,-44 C60,-44 96,-34 90,-10 C96,14 60,30 0,30 C-60,30 -96,14 -90,-10 Z" fill="#5a3826" stroke="#111" stroke-width="5"/>
+      <path d="M-70,-22 l10,4 M-30,-30 l12,2 M20,-30 l10,4 M56,-20 l12,2 M-50,4 l12,2 M36,8 l12,-2" stroke="#2e1b12" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-84,-6 C-40,6 40,6 84,-6 L74,18 L60,8 L48,26 L30,10 L14,30 L-6,10 L-24,28 L-40,10 L-58,24 L-70,8 Z" fill="#ffc414" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="label">Mascot concepts · v0.1 · Kilowott for The Shack</div>
+  <h1>Meet the Boss.<br>A mascot for The Shack</h1>
+  <p class="lead">My recommendation: <span class="mark">don't invent a new character. Grow the bull The Shack already owns.</span> The bull head is in the logo, on every fries box, and already wears shades and a gold chain on the Legend badge. Customers have already met it. We just give it a body, a name and a personality.</p>
+
+  <!-- HERO REC -->
+  <div class="sec">
+    <div class="hero">
+      <div>
+        <div class="label" style="color:#bbb">Recommended direction</div>
+        <h2>«SJEFEN»<br>THE BOSS</h2>
+        <span class="script">the bull who runs the grill</span>
+        <p style="margin-top:16px">A big-hearted, slightly cocky bull with 1930s rubber-hose cartoon limbs, sneakers and a black Shack tee. He smashes patties for a living, treats regulars like legends, and has opinions about pineapple. Loud on the outside, warm on the inside: very West Coast Norway.</p>
+        <div class="chips"><span class="chip">Confident</span><span class="chip">Cheeky</span><span class="chip">Generous with regulars</span><span class="chip">Never corporate</span></div>
+        <p class="note" style="color:#9fb7ff;margin-top:14px">Name is a working title. Alternatives: "Big Smash", "Okse-Ola", "Legenden".</p>
+      </div>
+      <div class="art y" style="border-radius:18px">
+        <svg viewBox="-160 -150 320 420" width="100%" height="100%">
+          <ellipse cx="0" cy="255" rx="110" ry="12" fill="#000" opacity=".2"/>
+          <use href="#body"/>
+          <path d="M44,80 C80,70 96,40 96,10" stroke="#111" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <g transform="translate(96,8) rotate(18)"><use href="#spatula"/></g>
+          <use href="#glove" x="96" y="8"/>
+          <path d="M-44,80 C-80,96 -96,120 -92,140" stroke="#111" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <use href="#glove" x="-92" y="142"/>
+          <use href="#bullhead"/>
+          <use href="#shades"/>
+          <use href="#ring"/>
+          <path d="M-10,22 C0,28 10,28 18,20" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(0,-6)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="sec">
+    <div class="rule"><span class="num">01</span><h2>Why the bull wins</h2></div>
+    <div class="grid3">
+      <div class="card"><h3>Matches the brand</h3><p>Same silhouette as the logo, same black / yellow / coral palette and retro diner type as their current banners. It feels like it was always there.</p></div>
+      <div class="card"><h3>Fits the business model</h3><p>It does real work. It hosts the Build Your Own Burger, guides ordering, and gives the Legend loyalty program a face, with tiers from Kalv (calf) to Legende. Loyalty is where a mascot earns its keep.</p></div>
+      <div class="card"><h3>Stands out</h3><p>Most burger brands (including your Molten reference) use a <b>burger with a face</b>. That trope is crowded. A character with a job, a name and attitude is more ownable. <span class="note">To confirm: quick check of Norwegian competitors' mascots before we lock it.</span></p></div>
+    </div>
+  </div>
+
+  <!-- DIRECTIONS -->
+  <div class="sec">
+    <div class="rule"><span class="num">02</span><h2>Three directions we considered</h2></div>
+    <div class="grid3">
+      <div class="card rec"><span class="badge">Recommended</span>
+        <div class="art y">
+          <svg viewBox="-130 -120 260 260" width="88%"><use href="#bullhead"/><use href="#shades"/><use href="#ring"/></svg>
+        </div>
+        <h3>A. Sjefen, the bull</h3>
+        <p>Evolve the existing logo and Legend bull into a full character.</p>
+        <div class="pros"><p><b>Pros</b>Builds on existing brand equity, works as icon and character, scales to merch and loyalty tiers.</p><p><b>Watch</b>Must stay friendly, not aggressive. Rounded shapes, big eyes.</p></div>
+      </div>
+      <div class="card">
+        <div class="art c">
+          <svg viewBox="-130 -110 260 220" width="88%"><use href="#patty"/><use href="#eyes-open" transform="translate(0,6) scale(.8)"/><path d="M-14,8 C-4,18 8,18 16,6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <h3>B. "Smashy", the patty</h3>
+        <p>A flattened smash patty with melting cheese as its cape. Directly tells the "smash burger" story.</p>
+        <div class="pros"><p><b>Pros</b>Instantly says what they sell. Fun in the builder (it gets smashed).</p><p><b>Watch</b>Food-with-a-face is the most common mascot type in the category. Harder to own. Disconnected from the bull logo.</p></div>
+      </div>
+      <div class="card">
+        <div class="art">
+          <svg viewBox="-130 -120 260 260" width="88%">
+            <path d="M-80,100 V-10 L0,-80 L80,-10 V100 Z" fill="#ffc414" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M-96,-6 L0,-92 L96,-6" fill="none" stroke="#ec6a58" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="-24" y="40" width="48" height="60" fill="#111"/>
+            <use href="#eyes-open" transform="translate(0,22) scale(.9)"/>
+            <path d="M-30,-58 C-40,-90 -20,-104 -12,-96 M30,-58 C40,-90 20,-104 12,-96" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>C. "The Shack" itself</h3>
+        <p>The little shack building as a living character, with horns on the roof.</p>
+        <div class="pros"><p><b>Pros</b>Unusual, playful, ties directly to the name.</p><p><b>Watch</b>Harder to animate and give emotion. Weaker link to food. Feels more like a logo than a personality.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPRESSIONS -->
+  <div class="sec">
+    <div class="rule"><span class="num">03</span><h2>Sjefen pose and expression sheet (rough)</h2></div>
+    <div class="poses">
+      <div class="pose"><div class="art y"><svg viewBox="-130 -120 260 260" width="88%"><use href="#bullhead"/><use href="#eyes-open"/><path d="M-12,22 C0,30 12,30 20,18" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><b>Welcome</b><span>loader, homepage</span></div>
+      <div class="pose"><div class="art"><svg viewBox="-130 -150 260 300" width="88%"><use href="#bullhead"/><path d="M-34,-24 l24,6 M34,-24 l-24,6" stroke="#111" stroke-width="7" stroke-linecap="round"/><g transform="translate(90,20) rotate(25)"><use href="#spatula"/></g></svg></div><b>Smashing</b><span>builder: patty step</span></div>
+      <div class="pose"><div class="art c"><svg viewBox="-130 -120 260 260" width="88%"><use href="#bullhead"/><use href="#shades"/><use href="#ring"/></svg></div><b>Legend mode</b><span>loyalty, rewards</span></div>
+      <div class="pose"><div class="art" style="background:#2a2350"><svg viewBox="-130 -120 260 260" width="88%"><use href="#bullhead"/><path d="M-34,-20 C-26,-12 -14,-12 -8,-20 M34,-20 C26,-12 14,-12 8,-20" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/><text x="60" y="-60" font-family="Archivo Black" font-size="30" fill="#ffc414">z</text><text x="82" y="-84" font-family="Archivo Black" font-size="22" fill="#ffc414">z</text></svg></div><b>Late night</b><span>closed, "opens 11:00"</span></div>
+      <div class="pose"><div class="art y"><svg viewBox="-130 -120 260 260" width="88%"><use href="#bullhead"/><path d="M-34,-30 l20,16 M-14,-30 l-20,16 M14,-30 l20,16 M34,-30 l-20,16" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M-12,24 C0,18 12,18 20,26" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><b>Oops</b><span>404, payment error</span></div>
+    </div>
+  </div>
+
+  <!-- USAGE -->
+  <div class="sec">
+    <div class="rule"><span class="num">04</span><h2>Where Sjefen shows up</h2></div>
+    <table>
+      <tr><th>Touchpoint</th><th>What he does</th><th>Business value</th></tr>
+      <tr><td>Website: preloader</td><td>Smashes a patty while the 3D frames load, % counter on his tee</td><td>Turns waiting into brand moment</td></tr>
+      <tr><td>Build Your Own Burger</td><td>Host and guide. Reacts to choices ("Double patty? Respect."), approves the final burger with a stamp</td><td>More add-ons, higher basket value</td></tr>
+      <tr><td>Bli Legende loyalty</td><td>Grows with the member: Kalv → Okse → Legende (shades + chain)</td><td>Gives a reason to come back and level up</td></tr>
+      <tr><td>Instagram / TikTok</td><td>Recurring short skits: "Sjefen tries…", staff takeovers, reacting to customers' messiest bites</td><td>Repeatable content format, recognisable in feed</td></tr>
+      <tr><td>Seasonal campaigns</td><td>Julemeny Santa hat, 17. mai bunad, student-week backpack</td><td>Cheap, fast campaign variations</td></tr>
+      <tr><td>In store &amp; packaging</td><td>Full body on bags and cups, head stays on the fries box as today</td><td>Consistent from screen to shop</td></tr>
+      <tr><td>Merch</td><td>Stickers, Legend pin, tees</td><td>Rewards for Legend tiers, free advertising</td></tr>
+    </table>
+  </div>
+
+  <!-- TIERS -->
+  <div class="sec">
+    <div class="rule"><span class="num">05</span><h2>Legend tiers idea</h2></div>
+    <div class="tiers">
+      <div class="tier"><div class="art y"><svg viewBox="-130 -120 260 240" width="70%"><g transform="scale(.75)"><use href="#bullhead"/><use href="#eyes-open"/></g></svg></div><h3>1. Kalv</h3><p>Sign up. Welcome dip on next order.</p></div>
+      <div class="tier"><div class="art c"><svg viewBox="-130 -120 260 240" width="70%"><use href="#bullhead"/><use href="#eyes-open"/><path d="M-30,-74 C-20,-96 20,-96 30,-74 Z" fill="#111"/></svg></div><h3>2. Okse</h3><p>5 orders. Free upgrade to double patty once a month.</p></div>
+      <div class="tier"><div class="art"><svg viewBox="-130 -120 260 240" width="70%"><use href="#bullhead"/><use href="#shades"/><use href="#ring"/></svg></div><h3>3. Legende</h3><p>15 orders. Secret menu, birthday burger, merch.</p></div>
+    </div>
+    <p class="note" style="margin-top:10px">Rewards are placeholders: real perks come from The Shack's current Legend program.</p>
+  </div>
+
+  <!-- STYLE -->
+  <div class="sec">
+    <div class="rule"><span class="num">06</span><h2>Style rules</h2></div>
+    <div class="grid2">
+      <div class="card"><h3>Look</h3><ul>
+        <li>1930s rubber-hose limbs, thick black outline, flat colour (same family as your Molten reference, but with our own character).</li>
+        <li>Rounded horns and big eyes so he reads friendly, never aggressive.</li>
+        <li>Works in one colour (white on black) so it still functions as the logo.</li>
+        <li>For the 3D site: a matching 3D version for the preloader and builder, created from the final 2D design.</li></ul></div>
+      <div class="card"><h3>Palette (from current banners)</h3>
+        <div class="sw"><div><i style="background:#111"></i><span>Shack black</span></div><div><i style="background:#ffc414"></i><span>Shack yellow</span></div><div><i style="background:#ec6a58"></i><span>Coral</span></div><div><i style="background:#fbf3e4"></i><span>Cream</span></div><div><i style="background:#5b3fd1"></i><span>B2B purple</span></div></div>
+        <p class="note" style="margin-top:10px">Values sampled from screenshots. Swap for official brand codes when we get them.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="rule"><span class="num">07</span><h2>Next steps</h2></div>
+    <ol>
+      <li>Agree on direction A (or pick B / C).</li>
+      <li>An illustrator draws the final character: turnaround, 8 to 10 expressions, 1-colour logo version.</li>
+      <li>Build the 3D / animated version for the website (preloader, builder host).</li>
+      <li>Write a short voice guide so Instagram captions sound like him.</li>
+    </ol>
+  </div>
+
+  <footer>Rough concept sketches for discussion only. Final character to be drawn by an illustrator. Based on theshack.no assets (logo bull, Legend badge, banners). Instagram not reviewed yet.</footer>
+</div>
+</body>
+</html>
