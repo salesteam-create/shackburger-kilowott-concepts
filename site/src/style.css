@@ -214,10 +214,15 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:900;line-height:.95;letter-spaci
 
 /* ---------- 06 FIND US ---------- */
 #find{background:var(--white);padding:150px var(--pad) 120px;display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
-.f-mascot{position:relative;display:grid;place-items:center}
-#findPortal{--s:clamp(250px,25vw,370px);position:relative;margin-top:calc(var(--s) * .62);cursor:pointer;z-index:2}
-#findPortal .disc{background:var(--yel)}
-#findPortal .say{right:auto;left:72%;top:auto;bottom:calc(100% + var(--s) * .3);font-size:17px}
+.f-combo{position:relative;width:min(100%,560px);aspect-ratio:1;justify-self:center}
+.cb-disc{position:absolute;inset:6%;border-radius:50%;background:var(--yel);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.cb{position:absolute;filter:drop-shadow(0 22px 20px rgba(80,40,0,.28))}
+.cb-drink{width:25%;left:57%;top:8%}
+.cb-fries{width:28%;left:16%;top:10%;transform:rotate(-8deg)}
+.cb-dips{width:36%;right:-2%;bottom:6%}
+.cb-burger{width:60%;left:18%;bottom:4%}
+.cb-tag{position:absolute;left:0;top:44%;background:var(--coral);color:var(--white);font:400 24px/1 var(--cond);text-transform:uppercase;letter-spacing:.03em;padding:12px 18px;border-radius:16px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-6deg)}
+.cb-tag b{font-weight:400;color:var(--yel);margin-left:6px}
 .f-list h2{font-size:clamp(42px,5vw,80px);text-transform:uppercase;margin:16px 0 28px}
 #locList{list-style:none;display:grid;gap:10px}
 #locList li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-radius:20px;background:var(--cream);transition:background .3s}
@@ -309,9 +314,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:900;line-height:.95;letter-spaci
   .lg-wrap{grid-template-columns:1fr}
   #lgPortal{--s:200px}
   #find{grid-template-columns:1fr}
-  .f-mascot{padding-bottom:10px}
-  #findPortal{--s:210px}
-  #findPortal .say{left:auto;right:0;bottom:calc(100% + var(--s) * .45);transform:none;white-space:normal;width:max-content;max-width:200px;font-size:14px}
+  .cb-tag{font-size:18px;padding:9px 13px}
   .portal .say{right:auto;left:50%;top:auto;bottom:calc(100% + var(--s) * .35);transform:translateX(-50%)}
   #heroPortal .say{left:auto;right:calc(100% + 6px);top:-4%;bottom:auto;width:max-content;max-width:170px;white-space:normal;font-size:13px}
   #lgPortal .say{left:auto;right:0;bottom:calc(100% + var(--s) * .45);transform:none;width:max-content;max-width:190px;white-space:normal;font-size:14px}

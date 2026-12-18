@@ -526,25 +526,26 @@ LOCS.forEach(([n, a]) => {
 })
 gsap.fromTo('#locList li', { x: 50, opacity: 0 }, { x: 0, opacity: 1, stagger: .08, duration: .7, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '#locList', start: 'top 85%' } })
 gsap.from('.f-list h2, .f-list .kicker', { y: 50, opacity: 0, stagger: .1, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '#find', start: 'top 75%' } })
-const findP = new Portal($('#findPortal'))
-const findLines = [['wow', 'Four hot plates and counting!'], ['spatula', 'Fresh smash, every single order.'], ['think', 'Closest one? Tap a Shack.'], ['dance', 'See you there!']]
-let fl = 0
-const pokeFind = () => { const [p, t] = findLines[fl++ % findLines.length]; findP.say(t, p, 'point') }
-$('#findPortal').addEventListener('click', pokeFind)
-$('#findPortal').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokeFind() } })
-$$('#locList li').forEach((li, i) => {
-  const n = LOCS[i][0]
-  const line = () => findP.say(openNow ? n + ' is open. Go go go!' : n + ' fires up at ' + (sunday ? '13' : '11') + '.', i % 2 ? 'point' : 'hello', 'point', 1800)
-  li.addEventListener('mouseenter', line); li.addEventListener('click', line)
-})
-ScrollTrigger.create({
-  trigger: '.f-mascot', start: 'top 65%', end: 'bottom 15%',
-  onEnter: () => { findP.show(.2); setTimeout(() => findP.say('Hungry? Pick your Shack.', 'point', 'point'), 900) },
-  onEnterBack: () => findP.show(),
-  onLeave: () => findP.hide(), onLeaveBack: () => findP.hide()
-})
-gsap.from('#findPortal .disc, #findPortal .rim', { scale: 0, duration: .8, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.f-mascot', start: 'top 75%' } })
-if (!RM && !MOBILE) $('#find').addEventListener('pointermove', e => findP.lean(e.clientX))
+$$('img[data-f]').forEach(i => { fImg(i, i.dataset.f, +i.dataset.w || 400); i.alt = '' })
+gsap.timeline({ scrollTrigger: { trigger: '.f-combo', start: 'top 75%' } })
+  .from('.cb-disc', { scale: 0, duration: .8, ease: 'back.out(1.6)' })
+  .from('.cb-burger', { y: 120, opacity: 0, duration: .9, ease: 'back.out(1.5)' }, '-=.45')
+  .from('.cb-fries', { x: -60, y: 40, rotation: -24, opacity: 0, duration: .8, ease: 'back.out(1.6)' }, '-=.6')
+  .from('.cb-drink', { x: 60, y: 40, rotation: 16, opacity: 0, duration: .8, ease: 'back.out(1.6)' }, '-=.65')
+  .from('.cb-dips', { y: 60, opacity: 0, duration: .7, ease: 'back.out(1.6)' }, '-=.6')
+  .from('.cb-tag', { scale: 0, rotation: -30, duration: .7, ease: 'back.out(2.2)' }, '-=.4')
+if (!RM) {
+  gsap.to('.cb-burger', { y: -10, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' })
+  gsap.to('.cb-drink', { y: -8, rotation: 3, duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: .4 })
+  gsap.to('.cb-fries', { y: -7, rotation: -5, duration: 2.2, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: .8 })
+  if (!MOBILE) $('#find').addEventListener('pointermove', e => {
+    const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5
+    gsap.to('.cb-burger', { x: nx * 18, duration: .9, ease: 'power3.out' })
+    gsap.to('.cb-fries', { x: nx * -26, duration: .9, ease: 'power3.out' })
+    gsap.to('.cb-drink', { x: nx * 26, duration: .9, ease: 'power3.out' })
+    gsap.to('.cb-dips', { x: nx * 34, y: ny * 12, duration: .9, ease: 'power3.out' })
+  })
+}
 
 /* ---------- footer ---------- */
 gsap.from('.ft-word img', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: '.ft-word', start: 'top 95%' } })
