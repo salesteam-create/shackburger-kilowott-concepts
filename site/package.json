@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "pages": "vite build && rm -rf ../assets ../img ../index.html ../404.html && cp -r dist/index.html dist/404.html dist/assets dist/img ../ && touch ../.nojekyll"
+    "pages": "vite build && rm -rf ../assets ../img ../b ../index.html ../404.html && cp -r dist/index.html dist/404.html dist/assets dist/img dist/b ../ && touch ../.nojekyll"
   },
   "keywords": [],
   "author": "",

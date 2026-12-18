@@ -3,199 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Shack: Smashed. Stacked. Legendary.</title>
-<meta name="claude:search" content="A scroll-driven concept website for a smash burger restaurant, made by an agency as a prototype. Photoreal burgers assemble and explode as you scroll, colours wash between sections over a doodle pattern, and a cartoon bull mascot helps you build your own burger. Similar to an award-style food brand landing page or interactive menu.">
-<meta name="description" content="Smash burgers from Rogaland. Build your own with Sjefen, find your nearest Shack and become a Legend.">
+<title>The Shack: Smashed hot on the flat top</title>
+<meta name="description" content="Concept website for The Shack, smash burgers in Rogaland. Prototype by Kilowott.">
+<meta name="claude:search" content="The Shack smash burger concept website by Kilowott with animated mascot Sjefen">
+<meta name="theme-color" content="#FFC414">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Open+Sans:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/main-DeXJXh_n.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/pattern-DYxA_Giu.js">
-  <link rel="stylesheet" crossorigin href="./assets/pattern-CdDwePlS.css">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Anton&family=Shrikhand&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/main-bh42zXbQ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/index-DGzCez9M.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-2dC994OM.css">
 </head>
 <body>
 <div class="concept" role="note">Concept prototype by Kilowott for The Shack · Not the official website</div>
 
-<!-- one stage behind everything: colour + doodle pattern + warm light -->
-<div id="stage" aria-hidden="true"><div id="pattern"></div><div id="glow"></div><div id="grain"></div></div>
-<div id="rail" aria-hidden="true"><i></i></div>
-<div id="flood" aria-hidden="true"><svg viewBox="0 0 1440 1000" preserveAspectRatio="none"><path id="dripPath" d=""/></svg></div>
-
-<!-- PRELOADER: the first smash -->
-<div id="loader" role="status" aria-live="polite">
-  <div class="plate"><div class="press"></div><img class="ld-patty" data-img="patty" data-w="520" alt=""></div>
-  <p class="ld-num"><span>0</span>%</p>
-  <p class="ld-note">Firing up the grill</p>
+<div id="loader" aria-hidden="true">
+  <div class="ld-in">
+    <div class="ld-portal"><div class="disc"></div><img class="ld-char" data-b="pose-hello" data-w="200" alt=""></div>
+    <img class="ld-logo" data-b="wordmark" data-w="260" alt="">
+    <div class="ld-bar"><i></i></div>
+  </div>
 </div>
 
-<header id="top">
-  <a class="logo" href="#hero" aria-label="The Shack, home">THE<b>SHACK</b></a>
+<header id="hdr">
+  <a class="logo" href="#hero" aria-label="The Shack home"><img data-b="wordmark" data-w="140" alt="The Shack"></a>
   <nav aria-label="Main">
-    <a href="#signature">Menu</a><a href="#build">Build</a><a href="#legend">Legend</a><a href="#locations">Find us</a>
+    <a href="#menu">Menu</a><a href="#build">Build</a><a href="#world">Shack life</a><a href="#legend">Legende</a><a href="#find">Find us</a>
   </nav>
   <button class="cart" id="cartBtn" type="button">Order <span id="cartCount">0</span></button>
 </header>
 
 <main>
+<!-- 01 HERO -->
+<section id="hero" data-hdr="light">
+  <h1 class="sr">The Shack. Smashed hot on the flat top.</h1>
+  <div class="hero-type"><img data-b="type-smash" data-w="1600" alt=""></div>
+  <div class="hero-box"><img data-b="hero-box" data-w="620" alt="A hand holding a Shack burger box with a double smash burger"></div>
+  <div class="hero-copy">
+    <p>Smashed hot on the flat top. Crispy lacy edges, a juicy middle and melty cheese in every bite.</p>
+    <div class="pills"><a class="pill ink" href="#menu">See the menu</a><a class="pill glass" href="#legend">Get the app</a></div>
+  </div>
+  <div class="portal pop" id="heroPortal" data-pose="hello" role="button" tabindex="0" aria-label="Sjefen, the Shack bull. Tap him.">
+    <div class="disc"></div><div class="clip"><img class="char" alt=""></div><div class="rim"></div>
+    <div class="say" aria-live="polite"></div>
+  </div>
+  <a class="cloud" href="#build"><span>Order now</span><i></i><i></i></a>
+  <div class="wave">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wave-fill" d="M0,120 C240,40 420,40 720,110 C1010,180 1200,190 1440,90 L1440,221 L0,221 Z"/>
+      <path id="wavePath" fill="none" d="M-400,100 C-160,20 40,20 330,90 C620,160 810,170 1050,70 C1290,-30 1500,20 1840,90"/>
+      <text class="wave-text"><textPath href="#wavePath" id="waveText"></textPath></text>
+    </svg>
+  </div>
+</section>
 
-  <!-- 01 HERO -->
-  <section id="hero" class="pin-wrap" data-theme="dark">
-    <div class="hero-inner">
-      <h1 class="hero-title"><span class="ln"><span>Smashed.</span></span><span class="ln"><span>Stacked.</span></span><span class="ln y"><span>Legendary.</span></span></h1>
-      <p class="hero-sub">Two thin patties, smashed hard on a screaming hot plate. That crust is the whole point.</p>
-      <a class="btn y hero-cta" href="#build">Build yours</a>
-      <div class="hero-stack" id="heroStack"></div>
-      <p class="scroll-hint">Scroll</p>
+<!-- 02 MENU -->
+<section id="menu" data-hdr="light">
+  <div class="menu-head">
+    <div class="portal vid small" data-video="m-spatula" aria-hidden="true"><div class="disc"><video muted loop playsinline preload="none"></video></div><div class="ring"></div></div>
+    <div class="mh-t"><span class="script">ready to eat</span><h2>The signature smash</h2></div>
+  </div>
+  <div class="mcard" id="mcard">
+    <div class="mc-left">
+      <span class="tag" id="mTag">New</span>
+      <h3 id="mName"></h3>
+      <div class="heat" id="mHeat"></div>
+      <p id="mDesc"></p>
+      <span class="lbl">Ingredients</span>
+      <div class="ings" id="mIngs"></div>
+      <div class="buy"><button class="pill ink" id="mOrder" type="button">Order now</button><b class="price" id="mPrice"></b></div>
     </div>
-  </section>
+    <div class="mc-stage"><div class="mc-burger" id="mBurger"></div></div>
+    <div class="mc-right"><div class="nut" id="mNut"></div><div class="mc-peek" id="mPeek"></div></div>
+    <div class="mc-foot">
+      <div class="thumbs" id="mThumbs"></div>
+      <div class="arrows"><button id="mPrev" type="button" aria-label="Previous burger">&#8249;</button><button id="mNext" type="button" aria-label="Next burger">&#8250;</button></div>
+      <a class="lnk" href="#find">Nutrition &amp; allergens &#8250;</a>
+    </div>
+  </div>
+  <p class="note">Sample menu, prices and nutrition for the concept.</p>
+</section>
 
-  <!-- 02 MANIFESTO -->
-  <section id="manifesto" data-theme="dark">
-    <h2 class="mf"><span class="w">No</span> <span class="w">shortcuts.</span><br><span class="w y">Just</span> <span class="w y">smash.</span></h2>
-    <div class="mf-copy">
-      <p>Fresh beef, never frozen. Pressed flat the second it hits the steel, so every edge goes lacy and crisp. Soft brioche, real cheese, no fuss.</p>
-      <p>Born in Rogaland. Built for people who take their burger seriously and themselves not at all.</p>
+<!-- 03 BUILD -->
+<section id="build" data-hdr="dark">
+  <div class="b-head">
+    <span class="kicker">Build with Sjefen</span>
+    <h2>Build your <em>smash</em></h2>
+  </div>
+  <div class="b-grid">
+    <div class="b-controls">
+      <div class="grp"><h4>Patties</h4><div class="chips" id="pattyChips"></div></div>
+      <div class="grp"><h4>Cheese</h4><div class="chips" id="cheeseChips"></div></div>
+      <div class="grp"><h4>Toppings</h4><div class="chips" id="topChips"></div></div>
+      <div class="b-actions"><button class="pill glass-d" id="surprise" type="button">Surprise me</button><button class="pill glass-d" id="reset" type="button">Start over</button></div>
+      <div class="total"><div><span>Your burger</span><b><i id="price">0</i>,-</b></div><button class="pill yel" id="addBurger" type="button">Add to order</button></div>
     </div>
-    <div class="marquee" aria-hidden="true"><div class="mq-track"><span>SMASH ✦ ROGALAND ✦ SMASH ✦ STACK ✦ SMASH ✦ ROGALAND ✦ SMASH ✦ STACK ✦ </span><span>SMASH ✦ ROGALAND ✦ SMASH ✦ STACK ✦ SMASH ✦ ROGALAND ✦ SMASH ✦ STACK ✦ </span></div></div>
-  </section>
+    <div class="b-plate"><div class="plate"></div><div class="stack-wrap"><div class="stack" id="buildStack"></div></div></div>
+    <div class="b-side" aria-hidden="true"></div>
+  </div>
+  <div class="riser" id="riser" tabindex="0" role="button" aria-label="Sjefen. Tap him for a tip.">
+    <div class="say" id="riserSay" aria-live="polite"></div>
+    <img class="char" id="riserImg" alt="">
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tk" id="ticker"></div></div>
+</section>
 
-  <!-- 03 SIGNATURE WORLDS -->
-  <section id="signature" class="pin-wrap" data-theme="dark">
-    <div class="sig-inner">
-      <p class="eyebrow">Signature burgers <span class="sig-count"><b>01</b> / 04</span></p>
-      <div class="sig-names" aria-hidden="true"></div>
-      <div class="sig-stage"></div>
-      <div class="sig-info"></div>
-      <div class="sig-bits" aria-hidden="true"></div>
-    </div>
-  </section>
+<!-- 04 SHACK LIFE -->
+<section id="world" data-hdr="light">
+  <div class="w-head">
+    <div class="portal vid" data-video="m-talk" aria-hidden="true"><div class="disc"><video muted loop playsinline preload="none"></video></div><div class="ring"></div></div>
+    <div><span class="kicker dark">Shack life</span><h2>Good burgers.<br>Legendary days.</h2><p>From the flat top to your feed. Follow the herd on Instagram and TikTok.</p></div>
+  </div>
+  <div class="w-grid">
+    <figure class="w reel"><div class="phone"><video muted loop playsinline preload="none" data-src="b/reel-1.mp4" poster="b/reel-1.jpg"></video></div><figcaption>Reel · Smash it</figcaption></figure>
+    <figure class="w wide"><img data-b="pack-set" data-w="900" alt="The Shack packaging: burger box, fries sleeve, cup, bag and wrap"><figcaption>The full kit</figcaption></figure>
+    <figure class="w"><img data-b="storefront" data-w="600" alt="The Shack storefront at dusk"><figcaption>Lights on</figcaption></figure>
+    <figure class="w"><img data-b="bag-cup" data-w="600" alt="Shack takeaway bag, cup and fries"><figcaption>Takeaway, done right</figcaption></figure>
+    <figure class="w reel"><div class="phone"><video muted loop playsinline preload="none" data-src="b/reel-2.mp4" poster="b/reel-2.jpg"></video></div><figcaption>Reel · Meet Sjefen</figcaption></figure>
+    <figure class="w wide"><img data-b="billboard" data-w="900" alt="The Shack billboard with Sjefen"><figcaption>Out in the wild</figcaption></figure>
+    <figure class="w"><img data-b="party" data-w="600" alt="Friends eating Shack burgers at a party"><figcaption>Party mode</figcaption></figure>
+    <figure class="w"><img data-b="tray" data-w="600" alt="Double smash and fries in a checkered basket"><figcaption>The classic basket</figcaption></figure>
+  </div>
+</section>
 
-  <!-- 04 BUILD WITH SJEFEN -->
-  <section id="build" data-theme="dark">
-    <div class="build-head">
-      <p class="eyebrow">Build with Sjefen</p>
-      <h2>Make it <span class="y">yours.</span></h2>
+<!-- 05 LEGENDE -->
+<section id="legend" data-hdr="light">
+  <div class="lg-wrap">
+    <div class="lg-copy">
+      <img class="lg-title" data-b="type-legende" data-w="560" alt="Bli Legende!">
+      <p>Every order levels you up. Start as a Kalv, grow into an Okse and earn your chain as a true Legende.</p>
+      <div class="pills"><a class="pill ink" href="#legend">App Store</a><a class="pill glass" href="#legend">Google Play</a></div>
     </div>
-    <div class="build-grid">
-      <div class="build-controls">
-        <div class="grp"><p class="grp-l">Patties</p><div class="chips" id="pattyChips"></div></div>
-        <div class="grp"><p class="grp-l">Cheese</p><div class="chips" id="cheeseChips"></div></div>
-        <div class="grp"><p class="grp-l">Pimp it</p><div class="chips" id="topChips"></div></div>
-        <div class="build-actions">
-          <button class="btn ghost" id="surprise" type="button">Sjefen, surprise me</button>
-          <button class="btn ghost sm" id="reset" type="button">Start over</button>
-        </div>
-      </div>
-      <div class="build-stage">
-        <div class="stack-wrap"><div class="stack" id="buildStack"></div></div>
-        <div class="counter" aria-hidden="true"></div>
-      </div>
-      <div class="build-side">
-        <div class="sjefen" id="sjefen" role="button" tabindex="0" aria-label="Tap Sjefen">
-          <div class="bubble" id="bubble">Let's build a legend.</div>
-          <img id="sjefenImg" data-img="sjefen-happy" data-w="320" alt="Sjefen, The Shack's bull mascot">
-        </div>
-        <div class="total">
-          <p class="total-l">Your burger</p>
-          <p class="total-p"><span id="price">0</span>,-</p>
-          <button class="btn y wide" id="addBurger" type="button">Add to order</button>
-        </div>
-      </div>
+    <div class="lg-phone">
+      <img class="ph" data-b="phone" data-w="420" alt="The Shack loyalty app on a phone">
+      <div class="portal pop" id="lgPortal" data-pose="hello"><div class="disc"></div><div class="clip"><img class="char" alt=""></div><div class="rim"></div><div class="say"></div></div>
     </div>
-    <p class="sample">Sample menu and prices for the concept. Real menu and prices come from the ordering system.</p>
-  </section>
+    <ol class="tiers" id="tiers">
+      <li data-pose="hello" data-say="Welcome, little Kalv!"><b>01</b><div><h4>Kalv</h4><p>Welcome smash: free fries on your first order.</p></div></li>
+      <li data-pose="spatula" data-say="Okse! Now we're cooking."><b>02</b><div><h4>Okse</h4><p>5 visits: free dip every time and early access to drops.</p></div></li>
+      <li data-pose="dance" data-say="LEGENDE! Chain earned."><b>03</b><div><h4>Legende</h4><p>10 visits: free burger, secret menu and your name on the wall.</p></div></li>
+    </ol>
+  </div>
+  <div class="lg-bar"><i id="lgBar"></i></div>
+</section>
 
-  <!-- 05 SIDES + 06 DEALS: same counter, sliding on -->
-  <section id="sides" data-theme="dark">
-    <div class="sec-head"><p class="eyebrow">Make it a meal</p><h2>Sides that <span class="y">slap.</span></h2></div>
-    <div class="sides-row" id="sidesRow"></div>
-    <div class="counter long" aria-hidden="true"></div>
-  </section>
-
-  <section id="deals" data-theme="dark">
-    <div class="sec-head"><p class="eyebrow">Deals</p><h2>Right now at <span class="y">The Shack.</span></h2></div>
-    <div class="deals-row">
-      <article class="deal coral"><p class="tag">Seasonal</p><h3>Julemeny</h3><p>Our winter smash with crispy onions and a cranberry kick. Only until Christmas.</p><img data-img="sig-smash" data-w="260" alt=""></article>
-      <article class="deal kraft"><p class="tag">Weekdays 11 to 15</p><h3>Lunch smash</h3><p>Single smash, fries and a drink. In and out before your next meeting.</p><img data-img="fries" data-w="160" alt=""></article>
-      <article class="deal ink"><p class="tag">For the crew</p><h3>Shack box</h3><p>Four burgers, two big fries and dips. Feeds the whole sofa.</p><img data-img="sig-legend" data-w="250" alt=""></article>
-    </div>
-    <p class="sample">Sample deals for the concept.</p>
-  </section>
-
-  <!-- 07 BLI LEGENDE -->
-  <section id="legend" class="pin-wrap" data-theme="light">
-    <div class="lg-inner">
-      <div class="lg-copy">
-        <p class="eyebrow">Loyalty, but make it fun</p>
-        <h2>Bli<br>Legende!</h2>
-        <p>Every order levels you up. Start as a Kalv, grow into an Okse, and earn your chain as a true Legende with free burgers, secret menu drops and birthday smash.</p>
-        <a class="btn ink" href="#legend">Join free</a>
-      </div>
-      <div class="lg-hero">
-        <div class="lg-ring" aria-hidden="true"></div>
-        <img class="lg-sjefen" data-img="sjefen-happy" data-w="380" alt="Sjefen levelling up">
-        <p class="lg-level">Kalv</p>
-      </div>
-      <ol class="lg-tiers">
-        <li data-t="0"><b>Kalv</b><span>Welcome smash: free fries on your first order</span></li>
-        <li data-t="1"><b>Okse</b><span>5 visits: free dip every time, early access to drops</span></li>
-        <li data-t="2"><b>Legende</b><span>10 visits: free burger, secret menu, your name on the wall</span></li>
-      </ol>
-      <div class="lg-bar"><i></i></div>
-    </div>
-  </section>
-
-  <!-- 08 LOCATIONS -->
-  <section id="locations" data-theme="light">
-    <div class="sec-head"><p class="eyebrow">Find your Shack</p><h2>Hot plates across <span class="c">Rogaland.</span></h2></div>
-    <div class="loc-grid">
-      <ul class="loc-list" id="locList"></ul>
-      <div class="map" id="map">
-        <svg viewBox="0 0 600 520" aria-hidden="true">
-          <path class="land" d="M120 40c60-20 120 10 160 0s90-30 130 0 40 80 90 100 60 90 20 140-10 120-70 150-140 20-190 40-120 0-150-50-60-90-40-140-30-110 0-170 20-60 50-70z"/>
-          <path class="fjord" d="M290 120c30 40 10 80 50 110s20 70 60 90"/>
-          <path class="fjord" d="M200 210c40 10 60 50 40 90"/>
-        </svg>
-        <div class="pins" id="pins"></div>
-      </div>
-    </div>
-    <p class="sample">Sample locations and opening hours for the concept.</p>
-  </section>
-
-  <!-- 09 PERKS -->
-  <section id="perks" data-theme="light">
-    <div class="perks-row">
-      <article class="perk"><p class="big">-20%</p><h3>Student</h3><p>Show your student ID, every day.</p></article>
-      <article class="perk"><p class="big">B2B</p><h3>Company deal</h3><p>Office lunches and events, invoiced monthly.</p></article>
-      <article class="perk"><p class="big">Gift</p><h3>Gift card</h3><p>The easiest present in Rogaland.</p></article>
-    </div>
-  </section>
-
-  <!-- 10 FOOTER -->
-  <footer id="footer" data-theme="dark">
-    <div class="ft-top">
-      <p class="ft-bye">Ha det!<br><span class="y">Come back hungry.</span></p>
-      <div class="ft-links">
-        <div><b>Visit</b><a href="#locations">Locations</a><a href="#signature">Menu</a><a href="#build">Build</a></div>
-        <div><b>The Shack</b><a href="#legend">Bli Legende</a><a href="#perks">Gift cards</a><a href="404.html">Careers</a></div>
-        <div><b>Follow</b><a href="https://www.instagram.com/theshack_norge">Instagram</a></div>
-      </div>
-    </div>
-    <p class="ft-word" aria-hidden="true">THE SHACK</p>
-    <p class="ft-legal">Concept prototype by Kilowott for The Shack.</p>
-  </footer>
+<!-- 06 FIND US -->
+<section id="find" data-hdr="light">
+  <div class="f-photo">
+    <img class="peek" id="peek" data-b="pose-peek" data-w="300" alt="">
+    <div class="shot"><img data-b="storefront" data-w="900" alt="The Shack restaurant at night"></div>
+  </div>
+  <div class="f-list">
+    <span class="kicker dark">Find your Shack</span>
+    <h2>Hot plates across Rogaland</h2>
+    <ul id="locList"></ul>
+    <p class="note">Sample locations and hours for the concept.</p>
+  </div>
+</section>
 </main>
 
-<!-- ORDER CONFIRMED (utility screen) -->
-<div class="modal" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirmT" hidden>
-  <div class="modal-card">
-    <img data-img="sjefen-cool" data-w="240" alt="">
-    <h3 id="confirmT">Legend move.</h3>
-    <p>Your burger is on the plate. We'll ping you when it's ready for pickup.</p>
-    <button class="btn ink" id="confirmClose" type="button">Back to the menu</button>
+<footer id="footer" data-hdr="dark">
+  <div class="ft-top">
+    <div class="portal vid big" data-video="m-hello" aria-hidden="true"><div class="disc"><video muted loop playsinline preload="none"></video></div><div class="ring"></div></div>
+    <div class="ft-bye"><span class="script">ha det!</span><h2>See you at the flat top</h2>
+      <form class="news" id="news"><input type="email" placeholder="Your email for new drops" aria-label="Email" required><button class="pill yel" type="submit">Join</button></form>
+    </div>
+  </div>
+  <div class="ft-word"><img data-b="wordmark" data-w="900" alt="The Shack"></div>
+  <div class="ft-links"><a href="#menu">Menu</a><a href="#build">Build</a><a href="#legend">Legende</a><a href="#find">Find us</a><a href="#world">Instagram</a><a href="#world">TikTok</a></div>
+  <p class="ft-legal">Concept prototype by Kilowott for The Shack. Menu, prices, locations and imagery are samples.</p>
+</footer>
+
+<div id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="cfT">
+  <div class="cf-card">
+    <img data-b="pose-burger" data-w="220" alt="">
+    <h3 id="cfT">Legend move.</h3>
+    <p>Order confirmed. Your burger is getting smashed right now.</p>
+    <button class="pill ink" id="confirmClose" type="button">Back to the burgers</button>
   </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<div id="toast" role="status"></div>
 </body>
 </html>
