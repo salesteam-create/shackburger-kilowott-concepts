@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shack: Immersive Website Wireframe v0.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1ea; --ink:#1b1b1b; --line:#2a2a2a; --mute:#8a857b; --box:#dcd7cc;
+    --box2:#c9c3b6; --yel:#ffc414; --red:#e8573f; --note:#2f5bd3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;
+    background-image:radial-gradient(#d9d3c6 1px,transparent 1px);background-size:22px 22px}
+  .wrap{max-width:1320px;margin:0 auto;padding:48px 28px 120px}
+  h1{font-family:'Archivo Black',sans-serif;font-size:56px;line-height:.95;margin:0 0 12px;letter-spacing:-1px}
+  h2{font-family:'Archivo Black',sans-serif;font-size:28px;margin:0}
+  .hand{font-family:Kalam,cursive}
+  .note{font-family:Kalam,cursive;color:var(--note);font-size:16px;line-height:1.35}
+  .mark{background:linear-gradient(transparent 55%,var(--yel) 55%);padding:0 3px}
+  .lead{font-size:18px;max-width:820px;line-height:1.5;color:#333}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+  .chip{border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;background:#fff}
+  .chip.y{background:var(--yel)}
+  /* sitemap */
+  .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:20px}
+  .map div{background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:10px;font-size:13px;font-weight:600;position:relative}
+  .map div span{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
+  .map div.hero{background:var(--yel)}
+  /* section frames */
+  .sec{margin-top:70px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;border-bottom:2px solid var(--line);padding-bottom:10px}
+  .num{font-family:'Archivo Black';font-size:15px;background:var(--ink);color:var(--paper);border-radius:4px;padding:3px 8px}
+  .sec-head .sub{color:var(--mute);font-size:14px;margin-left:auto}
+  .row{display:grid;grid-template-columns:1fr 230px 300px;gap:22px;align-items:start}
+  @media(max-width:1100px){.row{grid-template-columns:1fr}}
+  .label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mute);font-weight:800;margin-bottom:6px}
+  .desk,.mob{background:#fff;border:2px solid var(--line);border-radius:10px;position:relative;overflow:hidden;box-shadow:4px 5px 0 rgba(0,0,0,.12)}
+  .desk{aspect-ratio:16/9.4}
+  .mob{aspect-ratio:9/19.5;border-radius:22px}
+  .dark{background:#1f1f1f;color:#eee}
+  .dark .bx{background:#333;border-color:#555}
+  /* placeholders */
+  .bx{position:absolute;background:var(--box);border:1.5px solid var(--box2);border-radius:4px}
+  .img{background:linear-gradient(to top right,transparent calc(50% - 1px),var(--box2) 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),var(--box2) 50%,transparent calc(50% + 1px)),var(--box)}
+  .dark .img{background:linear-gradient(to top right,transparent calc(50% - 1px),#555 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#555 50%,transparent calc(50% + 1px)),#333}
+  .t{position:absolute;font-family:'Archivo Black';line-height:.95}
+  .ln{position:absolute;height:7px;background:var(--box2);border-radius:3px}
+  .dark .ln{background:#4a4a4a}
+  .btn{position:absolute;background:var(--yel);border:1.5px solid var(--line);border-radius:99px;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#111}
+  .nav{position:absolute;left:0;right:0;top:0;height:9%;display:flex;align-items:center;padding:0 3%;gap:2%;font-size:10px;font-weight:700;z-index:3}
+  .nav .logo{width:22px;height:16px;border-radius:3px;background:currentColor;opacity:.85}
+  .nav .sp{flex:1}
+  .nav .ic{width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%}
+  .nav .pill{border:1.5px solid currentColor;border-radius:99px;padding:2px 8px}
+  .nav .pill.y{background:var(--yel);color:#111;border-color:#111}
+  .anno{position:absolute;font-family:Kalam,cursive;color:var(--note);font-size:13px;line-height:1.15;z-index:4}
+  .pin{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--note);color:#fff;font:700 11px Inter;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 0 0 3px #fff}
+  .notes{background:#fffdf6;border:1.5px dashed var(--line);border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.5}
+  .notes ol{margin:6px 0 0;padding-left:20px}
+  .notes li{margin-bottom:6px}
+  .notes b{font-weight:800}
+  .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:4px;padding:1px 6px;margin-right:4px}
+  .tag.h{background:#111;color:var(--yel)}
+  .tag.c{background:var(--note);color:#fff}
+  .tag.d{background:var(--red);color:#fff}
+  /* burger stack sketch */
+  .stack{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+  .stack i{display:block;border:1.5px solid var(--line);margin:0 auto}
+  .bunT{border-radius:50% 50% 12% 12%/90% 90% 12% 12%;background:#d6a15b}
+  .bunB{border-radius:12% 12% 40% 40%;background:#d6a15b}
+  .pat{border-radius:40%;background:#5a3a28}
+  .chz{background:var(--yel);transform:skewX(-8deg)}
+  .let{background:#86b95b;border-radius:40%}
+  .tom{background:var(--red);border-radius:40%}
+  .bac{background:#b4523a;border-radius:3px}
+  .sau{background:#f1a35c;border-radius:40%}
+  .boxS{position:absolute;left:50%;transform:translateX(-50%);background:#111;border:1.5px solid #555}
+  /* timeline */
+  .tl{position:relative;height:120px;margin:18px 0 6px;background:#fff;border:2px solid var(--line);border-radius:8px}
+  .tl .bar{position:absolute;left:3%;right:3%;top:54px;height:4px;background:var(--line)}
+  .tl .k{position:absolute;top:30px;width:2px;height:52px;background:var(--line)}
+  .tl .k b{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap}
+  .tl .k span{position:absolute;top:56px;left:50%;transform:translateX(-50%);font-family:Kalam;color:var(--note);font-size:13px;white-space:nowrap;text-align:center;line-height:1.1}
+  table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;border:2px solid var(--line)}
+  th,td{border:1px solid #bbb;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+  .card{background:#fff;border:2px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:4px 5px 0 rgba(0,0,0,.12)}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card.rec{border-color:#111;background:#fff8dc}
+  .card p,.card li{font-size:14px;line-height:1.5}
+  footer{margin-top:80px;font-size:13px;color:var(--mute);border-top:1.5px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="label">Concept wireframe · v0.1 · Kilowott for The Shack</div>
+  <h1>THE SHACK<br>Immersive site wireframe</h1>
+  <p class="lead">A rough low-fidelity sketch of the new theshack.no. Goal: an <span class="mark">award-level, scroll-driven 3D burger experience</span> that still gets people to order faster than today. Built from the current site's content (menu, extras, locations, Legend loyalty) and the two motion references you shared.</p>
+  <div class="meta">
+    <span class="chip y">Hero: Higgsfield scroll film</span>
+    <span class="chip y">Build Your Own Burger</span>
+    <span class="chip">Mobile first (most orders)</span>
+    <span class="chip">NO / EN</span>
+    <span class="chip">Order + Legend login kept</span>
+  </div>
+
+  <div class="sec" style="margin-top:40px">
+    <div class="sec-head"><span class="num">00</span><h2>Homepage scroll story &amp; sitemap</h2><span class="sub">yellow = immersive scroll moments</span></div>
+    <div class="map">
+      <div>Preloader<span>bull logo + % while frames load</span></div>
+      <div class="hero">01 Hero film<span>box opens, burger explodes</span></div>
+      <div>02 Manifesto<span>giant type + marquee</span></div>
+      <div class="hero">03 Signature burgers<span>colour worlds per burger</span></div>
+      <div class="hero">04 Build your own<span>the centrepiece</span></div>
+      <div>05 Sides, dips, shakes<span>quick add rail</span></div>
+      <div>06 Deals / seasonal<span>CMS slot (Julemeny etc.)</span></div>
+      <div>07 Bli Legende<span>loyalty, sign up</span></div>
+      <div>08 Locations<span>map + live open status</span></div>
+      <div>09 Perks trio<span>student, company, gift card</span></div>
+      <div>10 Footer<span>links, Vipps, giant wordmark</span></div>
+    </div>
+    <p class="note" style="margin-top:14px">Inner pages: Menu (category chips) · Product sheet · Cart drawer · Checkout · Legend account · Location detail · About · Franchise · Legal (privacy, cookies, terms, allergens)</p>
+  </div>
+
+  <!-- 01 HERO -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">01</span><h2>Hero: "The box opens" scroll film</h2><span class="sub">pinned for ~400vh of scroll</span></div>
+    <div class="row">
+      <div>
+        <div class="label">Desktop · frame at ~60% scroll</div>
+        <div class="desk dark">
+          <div class="nav" style="color:#eee"><div class="logo"></div><div class="sp"></div><span>Menu</span><span>Build</span><span>Legend</span><span>Locations</span><span class="pill">Mariero ▾</span><div class="ic"></div><span class="pill y">Order</span></div>
+          <div class="bx" style="left:0;right:0;top:9%;bottom:0;background:radial-gradient(circle at 50% 55%,#4a3a14,#161616 70%);border:0"></div>
+          <div class="t" style="left:5%;top:20%;font-size:34px;color:#eee">SMASHED.<br>STACKED.<br><span style="color:var(--yel)">LEGENDARY.</span></div>
+          <div class="ln" style="left:5%;top:56%;width:22%"></div><div class="ln" style="left:5%;top:61%;width:16%"></div>
+          <div class="stack" style="top:14%;gap:7px">
+            <i class="bunT" style="width:120px;height:42px"></i>
+            <i class="sau" style="width:110px;height:7px"></i>
+            <i class="bac" style="width:118px;height:9px"></i>
+            <i class="chz" style="width:112px;height:7px"></i>
+            <i class="pat" style="width:116px;height:17px"></i>
+            <i class="chz" style="width:112px;height:7px"></i>
+            <i class="pat" style="width:116px;height:17px"></i>
+            <i class="bunB" style="width:112px;height:20px"></i>
+          </div>
+          <div class="boxS" style="bottom:6%;width:150px;height:46px;border-radius:3px"></div>
+          <div class="anno" style="right:4%;top:18%;color:#9fb7ff">· Brioche bun<br>· Mustard mayo<br>· Crispy bacon<br>· 2x cheddar<br>· Smashed patty x2</div>
+          <div class="btn" style="left:5%;bottom:10%;width:90px;height:22px">Order now</div>
+          <div class="bx" style="right:4%;bottom:8%;width:3px;height:34%;background:#444;border:0"></div>
+          <div class="bx" style="right:4%;bottom:8%;width:3px;height:20%;background:var(--yel);border:0"></div>
+          <div class="pin" style="left:44%;top:12%">1</div>
+          <div class="pin" style="right:20%;top:15%">2</div>
+          <div class="pin" style="right:2.5%;bottom:44%">3</div>
+        </div>
+      </div>
+      <div>
+        <div class="label">Mobile · 9:16 cut</div>
+        <div class="mob dark">
+          <div class="nav" style="color:#eee;height:6%"><div class="logo"></div><div class="sp"></div><div class="ic"></div><span class="pill y">Order</span></div>
+          <div class="t" style="left:8%;top:10%;font-size:20px;color:#eee">SMASHED.<br><span style="color:var(--yel)">LEGENDARY.</span></div>
+          <div class="stack" style="top:30%;gap:6px">
+            <i class="bunT" style="width:90px;height:32px"></i><i class="bac" style="width:88px;height:7px"></i><i class="chz" style="width:84px;height:6px"></i><i class="pat" style="width:88px;height:13px"></i><i class="bunB" style="width:84px;height:15px"></i>
+          </div>
+          <div class="boxS" style="bottom:16%;width:110px;height:36px"></div>
+          <div class="btn" style="left:8%;right:8%;bottom:4%;height:28px">Order now</div>
+        </div>
+      </div>
+      <div class="notes">
+        <b>Scroll choreography</b>
+        <ol>
+          <li><b>Pin 1:</b> burger rises out of the black Shack box, layers separate; labels slide in beside each layer (ref video 1 + 2).</li>
+          <li><b>Pin 2:</b> ingredient labels are real menu copy (Oklahoma Smash). Tap a label on mobile = short fact.</li>
+          <li><b>Pin 3:</b> thin scroll progress rail. Header stays minimal so the film owns the screen.</li>
+        </ol>
+        <span class="tag h">HIGGSFIELD</span> 8 to 10s clip, 16:9 + 9:16, exported to ~180 WebP/AVIF frames, scrubbed on a canvas.
+      </div>
+    </div>
+    <div class="tl">
+      <div class="bar"></div>
+      <div class="k" style="left:3%"><b>0%</b><span>closed box,<br>steam, rim light</span></div>
+      <div class="k" style="left:20%"><b>20%</b><span>lid lifts</span></div>
+      <div class="k" style="left:38%"><b>40%</b><span>burger rises</span></div>
+      <div class="k" style="left:58%"><b>60%</b><span>exploded view<br>+ labels</span></div>
+      <div class="k" style="left:78%"><b>80%</b><span>slams back<br>together</span></div>
+      <div class="k" style="left:96%"><b>100%</b><span>CTA +<br>unpin</span></div>
+    </div>
+  </div>
+
+  <!-- 02 MANIFESTO -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">02</span><h2>Manifesto + marquee</h2><span class="sub">breathing space after the film</span></div>
+    <div class="row">
+      <div><div class="label">Desktop</div>
+        <div class="desk" style="background:var(--yel)">
+          <div class="t" style="left:5%;top:14%;font-size:44px;color:#111">NO SHORTCUTS.<br>JUST SMASH.</div>
+          <div class="ln" style="left:5%;top:52%;width:34%;background:#111;opacity:.25"></div><div class="ln" style="left:5%;top:57%;width:28%;background:#111;opacity:.25"></div>
+          <div class="bx img" style="right:6%;top:12%;width:30%;height:52%"></div>
+          <div class="bx" style="left:0;right:0;bottom:8%;height:15%;background:#111;border:0"></div>
+          <div class="t" style="left:2%;bottom:11%;font-size:20px;color:var(--yel);white-space:nowrap">SMASH BURGER ★ ROGALAND ★ SINCE DAY ONE ★ SMASH BURGER ★</div>
+          <div class="anno" style="right:7%;top:66%">grill / smash moment<br>(short loop video)</div>
+        </div></div>
+      <div><div class="label">Mobile</div>
+        <div class="mob" style="background:var(--yel)">
+          <div class="t" style="left:8%;top:8%;font-size:22px">NO SHORT-<br>CUTS.<br>JUST SMASH.</div>
+          <div class="bx img" style="left:8%;right:8%;top:34%;height:30%"></div>
+          <div class="bx" style="left:0;right:0;bottom:12%;height:7%;background:#111;border:0"></div>
+        </div></div>
+      <div class="notes"><b>Purpose:</b> brand voice and pace change. Words split and rise on scroll. Marquee speed reacts to scroll velocity.<br><br><span class="tag h">HIGGSFIELD</span> 4s loop: spatula smashing patty on the flat top, sparks of fat, slow motion.</div>
+    </div>
+  </div>
+
+  <!-- 03 SIGNATURE -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>Signature burgers: colour worlds</h2><span class="sub">pinned, one burger per scroll step (ref video 2)</span></div>
+    <div class="row">
+      <div><div class="label">Desktop · step 2 of 5</div>
+        <div class="desk" style="background:#e8573f">
+          <div class="nav" style="color:#111"><div class="logo"></div><div class="sp"></div><span>Menu</span><span class="pill y">Order</span></div>
+          <div class="t" style="left:0;right:0;top:12%;text-align:center;font-size:58px;color:rgba(0,0,0,.18)">OKLAHOMA</div>
+          <div class="stack" style="top:24%;gap:3px">
+            <i class="bunT" style="width:130px;height:44px"></i><i class="let" style="width:136px;height:9px"></i><i class="chz" style="width:126px;height:8px"></i><i class="pat" style="width:132px;height:20px"></i><i class="bunB" style="width:126px;height:22px"></i>
+          </div>
+          <div class="bx" style="left:20%;top:30%;width:16px;height:16px;border-radius:50%;background:#86b95b"></div>
+          <div class="bx" style="right:22%;top:58%;width:12px;height:12px;border-radius:50%;background:var(--yel)"></div>
+          <div class="bx" style="right:30%;top:22%;width:14px;height:8px;background:#b4523a"></div>
+          <div class="t" style="left:5%;bottom:22%;font-size:18px;color:#111">Oklahoma Smash</div>
+          <div class="ln" style="left:5%;bottom:17%;width:20%;background:#111;opacity:.3"></div>
+          <div class="t" style="left:5%;bottom:9%;font-size:16px">195,-</div>
+          <div class="btn" style="right:5%;bottom:9%;width:110px;height:24px">Add to order +</div>
+          <div class="bx" style="left:2%;top:38%;width:6px;height:6px;border-radius:50%;background:#111"></div>
+          <div class="bx" style="left:2%;top:43%;width:6px;height:6px;border-radius:50%;background:#fff"></div>
+          <div class="bx" style="left:2%;top:48%;width:6px;height:6px;border-radius:50%;background:#111;opacity:.4"></div>
+          <div class="pin" style="left:30%;top:28%">1</div>
+          <div class="pin" style="left:48%;bottom:5%">2</div>
+        </div></div>
+      <div><div class="label">Mobile · swipe or scroll</div>
+        <div class="mob" style="background:#e8573f">
+          <div class="t" style="left:0;right:0;top:8%;text-align:center;font-size:26px;color:rgba(0,0,0,.18)">OKLA</div>
+          <div class="stack" style="top:20%;gap:3px"><i class="bunT" style="width:100px;height:34px"></i><i class="chz" style="width:96px;height:7px"></i><i class="pat" style="width:100px;height:15px"></i><i class="bunB" style="width:96px;height:17px"></i></div>
+          <div class="t" style="left:8%;top:56%;font-size:16px">Oklahoma Smash</div>
+          <div class="ln" style="left:8%;top:62%;width:60%;background:#111;opacity:.3"></div>
+          <div class="t" style="left:8%;top:68%;font-size:15px">195,-</div>
+          <div class="btn" style="left:8%;right:8%;bottom:5%;height:28px">Add to order +</div>
+        </div></div>
+      <div class="notes"><ol>
+        <li>Background colour morphs per burger (each burger owns a colour: Smash red, Chicken orange, Veggie green, Ribs deep brown, Seasonal yellow). Floating ingredients drift with parallax.</li>
+        <li>"Add" opens the product sheet (remove / pimp your burger) without leaving the page.</li></ol>
+        <span class="tag h">HIGGSFIELD</span> one 360° turntable per signature burger, same camera + light, transparent-friendly black bg.</div>
+    </div>
+  </div>
+
+  <!-- 04 BUILDER -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>Build Your Own Burger</h2><span class="sub">the centrepiece · also lives at /build</span></div>
+    <div class="row">
+      <div><div class="label">Desktop · step 4 "Pimp it"</div>
+        <div class="desk dark">
+          <div class="nav" style="color:#eee"><div class="logo"></div><div class="sp"></div><span class="pill">Mariero ▾</span><span class="pill y">Cart (1)</span></div>
+          <div class="bx" style="left:0;top:9%;width:60%;bottom:0;background:radial-gradient(circle at 50% 60%,#3a3020,#151515 70%);border:0"></div>
+          <div class="stack" style="left:30%;top:16%;gap:4px">
+            <i class="bunT" style="width:130px;height:44px;outline:2px dashed var(--yel);outline-offset:6px;opacity:.35"></i>
+            <i class="tom" style="width:132px;height:9px;transform:translateY(-14px) rotate(-4deg)"></i>
+            <i class="let" style="width:138px;height:10px"></i>
+            <i class="bac" style="width:132px;height:9px"></i>
+            <i class="chz" style="width:126px;height:8px"></i>
+            <i class="pat" style="width:132px;height:20px"></i>
+            <i class="bunB" style="width:126px;height:22px"></i>
+          </div>
+          <div class="bx" style="left:20%;bottom:6%;width:20%;height:2px;background:#555;border:0"></div>
+          <div class="anno" style="left:4%;bottom:12%;color:#9fb7ff">⟲ drag to rotate · pinch zoom<br>[Explode view] [Reset]</div>
+          <div class="bx" style="right:0;top:9%;width:40%;bottom:0;background:#222;border:0;border-left:1px solid #444"></div>
+          <div class="hand" style="position:absolute;right:3%;top:12%;font-size:10px;color:#aaa;left:63%">1 Bun ✓ · 2 Patty ✓ · 3 Cheese ✓ · <b style="color:var(--yel)">4 Pimp</b> · 5 Sauce · 6 Name it</div>
+          <div class="t" style="left:63%;top:20%;font-size:18px;color:#eee">Pimp it</div>
+          <div style="position:absolute;left:63%;right:3%;top:30%;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:9px;font-weight:700">
+            <div style="border:1.5px solid var(--yel);border-radius:6px;padding:5px;color:var(--yel)">● Bacon +25</div>
+            <div style="border:1.5px solid #555;border-radius:6px;padding:5px">○ Guacamole +25</div>
+            <div style="border:1.5px solid var(--yel);border-radius:6px;padding:5px;color:var(--yel)">● Iceberg +17</div>
+            <div style="border:1.5px solid #555;border-radius:6px;padding:5px">○ Parmesan +25</div>
+            <div style="border:1.5px solid var(--yel);border-radius:6px;padding:5px;color:var(--yel)">● Tomato</div>
+            <div style="border:1.5px solid #555;border-radius:6px;padding:5px">○ Jalapeños +17</div>
+            <div style="border:1.5px solid #555;border-radius:6px;padding:5px">○ Pickled onion +17</div>
+            <div style="border:1.5px solid #555;border-radius:6px;padding:5px">○ Onion rings +17</div>
+          </div>
+          <div class="ln" style="left:63%;top:76%;width:22%"></div>
+          <div class="t" style="left:63%;bottom:7%;font-size:16px;color:#eee">237,-</div>
+          <div class="btn" style="right:3%;bottom:6%;width:110px;height:24px">Add to cart →</div>
+          <div class="pin" style="left:42%;top:14%">1</div>
+          <div class="pin" style="left:61%;top:12%">2</div>
+          <div class="pin" style="left:76%;bottom:3%">3</div>
+        </div></div>
+      <div><div class="label">Mobile · stage + bottom sheet</div>
+        <div class="mob dark">
+          <div class="nav" style="color:#eee;height:6%"><div class="logo"></div><div class="sp"></div><span class="pill y">237,-</span></div>
+          <div class="stack" style="top:12%;gap:3px"><i class="bunT" style="width:96px;height:32px;opacity:.35"></i><i class="let" style="width:100px;height:8px"></i><i class="bac" style="width:96px;height:7px"></i><i class="chz" style="width:92px;height:6px"></i><i class="pat" style="width:96px;height:15px"></i><i class="bunB" style="width:92px;height:16px"></i></div>
+          <div class="bx" style="left:0;right:0;bottom:0;height:46%;background:#2a2a2a;border:0;border-radius:18px 18px 0 0"></div>
+          <div class="bx" style="left:42%;width:16%;bottom:43%;height:3px;background:#666;border:0"></div>
+          <div class="t" style="left:8%;bottom:34%;font-size:13px;color:#eee">4 · Pimp it</div>
+          <div style="position:absolute;left:8%;right:8%;bottom:16%;display:flex;flex-wrap:wrap;gap:4px;font-size:8px;font-weight:700;color:#ddd">
+            <span style="border:1.5px solid var(--yel);color:var(--yel);border-radius:99px;padding:3px 6px">Bacon +25</span><span style="border:1.5px solid #555;border-radius:99px;padding:3px 6px">Guac +25</span><span style="border:1.5px solid var(--yel);color:var(--yel);border-radius:99px;padding:3px 6px">Iceberg +17</span><span style="border:1.5px solid #555;border-radius:99px;padding:3px 6px">Jalapeños</span><span style="border:1.5px solid #555;border-radius:99px;padding:3px 6px">Parmesan</span>
+          </div>
+          <div class="btn" style="left:8%;right:8%;bottom:4%;height:26px">Next: Sauce →</div>
+        </div></div>
+      <div class="notes"><ol>
+        <li><b>Stage:</b> every pick drops the ingredient in from above with weight and a small squash/bounce; removing flicks it off. Top bun lifts while building, lands on "Done".</li>
+        <li><b>Steps:</b> Bun (brioche / gluten-free +20) → Patty (single / double) → Cheese → Pimp (real extras + prices from today's menu) → Sauce → Name it. "Remove" options sit inside each step.</li>
+        <li><b>Live price + allergens</b> update as you build (allergen data already exists per item).</li></ol>
+        <b>Finish:</b> name your burger → shareable card ("The Ola Special") → add to cart. Legend members can save it to "My burgers" for one-tap reorder.</div>
+    </div>
+  </div>
+
+  <!-- 05-07 -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">05–07</span><h2>Sides rail · Deals slot · Bli Legende</h2><span class="sub">faster, conversion-focused sections</span></div>
+    <div class="row">
+      <div><div class="label">Desktop · three stacked sections</div>
+        <div class="desk" style="aspect-ratio:16/12">
+          <div class="t" style="left:4%;top:3%;font-size:16px">SIDES, DIPS &amp; SHAKES</div>
+          <div class="bx img" style="left:4%;top:9%;width:20%;height:22%"></div><div class="bx img" style="left:27%;top:9%;width:20%;height:22%"></div><div class="bx img" style="left:50%;top:9%;width:20%;height:22%"></div><div class="bx img" style="left:73%;top:9%;width:20%;height:22%"></div>
+          <div class="btn" style="left:4%;top:33%;width:40px;height:16px">+</div><div class="btn" style="left:27%;top:33%;width:40px;height:16px">+</div><div class="btn" style="left:50%;top:33%;width:40px;height:16px">+</div><div class="btn" style="left:73%;top:33%;width:40px;height:16px">+</div>
+          <div class="anno" style="right:2%;top:3%">horizontal drag rail, fries box tilts on hover</div>
+          <div class="bx" style="left:4%;right:4%;top:42%;height:22%;background:#111;border:0;border-radius:6px"></div>
+          <div class="t" style="left:7%;top:47%;font-size:18px;color:var(--yel)">JULEMENY!</div>
+          <div class="ln" style="left:7%;top:55%;width:22%"></div>
+          <div class="bx img" style="right:7%;top:44%;width:30%;height:18%"></div>
+          <div class="anno" style="left:38%;top:52%;color:#9fb7ff">CMS seasonal slot</div>
+          <div class="bx" style="left:4%;right:4%;top:68%;height:29%;background:var(--yel);border:1.5px solid #111;border-radius:6px"></div>
+          <div class="t" style="left:7%;top:72%;font-size:22px">BLI LEGENDE!</div>
+          <div class="ln" style="left:7%;top:80%;width:26%;background:#111;opacity:.3"></div>
+          <div class="bx" style="left:7%;top:85%;width:34%;height:3%;background:#fff;border:1.5px solid #111;border-radius:99px"></div>
+          <div class="bx" style="left:7%;top:85%;width:20%;height:3%;background:#111;border:0;border-radius:99px"></div>
+          <div class="hand" style="position:absolute;left:7%;top:89.5%;font-size:10px">6 / 10 visits to free burger</div>
+          <div class="bx img" style="right:8%;top:70%;width:18%;height:25%;border-radius:50%"></div>
+          <div class="anno" style="right:28%;top:74%">bull mascot in shades,<br>chain swings on scroll</div>
+        </div></div>
+      <div><div class="label">Mobile</div>
+        <div class="mob">
+          <div class="t" style="left:8%;top:3%;font-size:12px">SIDES &amp; DIPS</div>
+          <div class="bx img" style="left:8%;top:7%;width:40%;height:15%"></div><div class="bx img" style="left:52%;top:7%;width:40%;height:15%"></div>
+          <div class="bx" style="left:6%;right:6%;top:27%;height:20%;background:#111;border:0;border-radius:6px"></div>
+          <div class="t" style="left:12%;top:30%;font-size:14px;color:var(--yel)">JULEMENY!</div>
+          <div class="bx" style="left:6%;right:6%;top:52%;height:30%;background:var(--yel);border:1.5px solid #111;border-radius:6px"></div>
+          <div class="t" style="left:12%;top:55%;font-size:16px">BLI<br>LEGENDE!</div>
+          <div class="btn" style="left:12%;right:12%;top:74%;height:22px;background:#111;color:var(--yel)">Join free</div>
+        </div></div>
+      <div class="notes"><b>Sides:</b> one-tap add without opening a sheet (default dip pre-selected).<br><br><b>Deals:</b> one CMS-controlled block so marketing can swap campaigns (Julemeny, student offers) without a developer.<br><br><b>Legend:</b> explain benefits in three steps, show a progress bar for logged-in members, "Join free" goes to sign-up.</div>
+    </div>
+  </div>
+
+  <!-- 08 LOCATIONS -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">08</span><h2>Locations</h2><span class="sub">replaces the long modal list</span></div>
+    <div class="row">
+      <div><div class="label">Desktop</div>
+        <div class="desk">
+          <div class="bx" style="left:0;top:0;width:58%;bottom:0;background:#e6e1d6;border:0"></div>
+          <div class="anno" style="left:4%;top:5%">stylised dark map of Rogaland / Haugesund</div>
+          <div class="bx" style="left:20%;top:30%;width:12px;height:12px;border-radius:50%;background:var(--yel);border:2px solid #111"></div>
+          <div class="bx" style="left:28%;top:44%;width:12px;height:12px;border-radius:50%;background:var(--yel);border:2px solid #111"></div>
+          <div class="bx" style="left:33%;top:50%;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid #111"></div>
+          <div class="bx" style="left:38%;top:60%;width:12px;height:12px;border-radius:50%;background:var(--yel);border:2px solid #111"></div>
+          <div class="bx" style="left:24%;top:74%;width:12px;height:12px;border-radius:50%;background:#aaa;border:2px solid #111"></div>
+          <div class="bx" style="left:17%;top:16%;width:12px;height:12px;border-radius:50%;background:var(--yel);border:2px solid #111"></div>
+          <div class="bx" style="left:61%;top:6%;right:4%;height:9%;background:#fff;border:1.5px solid #111;border-radius:99px"></div>
+          <div class="hand" style="position:absolute;left:64%;top:8%;font-size:11px;color:#888">Search place or use my location ⌖</div>
+          <div class="bx" style="left:61%;top:20%;right:4%;height:20%;background:#fff8dc;border:2px solid #111;border-radius:8px"></div>
+          <div class="t" style="left:64%;top:23%;font-size:13px">Mariero · Stavanger</div>
+          <div class="hand" style="position:absolute;left:64%;top:30%;font-size:11px">● Open until 22:00 · 1.2 km</div>
+          <div class="btn" style="right:6%;top:29%;width:70px;height:18px">Order here</div>
+          <div class="bx" style="left:61%;top:44%;right:4%;height:14%;background:#fff;border:1.5px solid #bbb;border-radius:8px"></div>
+          <div class="bx" style="left:61%;top:61%;right:4%;height:14%;background:#fff;border:1.5px solid #bbb;border-radius:8px"></div>
+          <div class="bx" style="left:61%;top:78%;right:4%;height:14%;background:#fff;border:1.5px solid #bbb;border-radius:8px"></div>
+        </div></div>
+      <div><div class="label">Mobile</div>
+        <div class="mob">
+          <div class="bx" style="left:0;right:0;top:0;height:42%;background:#e6e1d6;border:0"></div>
+          <div class="bx" style="left:40%;top:20%;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #111"></div>
+          <div class="bx" style="left:6%;right:6%;top:46%;height:14%;background:#fff8dc;border:2px solid #111;border-radius:8px"></div>
+          <div class="bx" style="left:6%;right:6%;top:63%;height:10%;background:#fff;border:1.5px solid #bbb;border-radius:8px"></div>
+          <div class="bx" style="left:6%;right:6%;top:76%;height:10%;background:#fff;border:1.5px solid #bbb;border-radius:8px"></div>
+        </div></div>
+      <div class="notes">Ask for location once, auto-pick nearest open Shack. Live open/closed status and hours (already in today's system). Choosing a store sets it for the whole order, shown in the header pill. Each location gets its own SEO page (address, hours, menu, local schema).</div>
+    </div>
+  </div>
+
+  <!-- 09-10 + global -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">09–10</span><h2>Perks trio, footer &amp; global UI</h2></div>
+    <div class="row">
+      <div><div class="label">Desktop</div>
+        <div class="desk">
+          <div class="bx" style="left:4%;top:6%;width:29%;height:34%;background:#fff;border:2px solid #111;border-radius:8px"></div>
+          <div class="bx" style="left:35.5%;top:6%;width:29%;height:34%;background:#fff;border:2px solid #111;border-radius:8px"></div>
+          <div class="bx" style="left:67%;top:6%;width:29%;height:34%;background:#fff;border:2px solid #111;border-radius:8px"></div>
+          <div class="t" style="left:6%;top:10%;font-size:12px">-20% STUDENT</div><div class="t" style="left:37.5%;top:10%;font-size:12px">COMPANY DEAL</div><div class="t" style="left:69%;top:10%;font-size:12px">GIFT CARD</div>
+          <div class="bx" style="left:0;right:0;top:46%;bottom:0;background:#111;border:0"></div>
+          <div class="ln" style="left:6%;top:52%;width:12%"></div><div class="ln" style="left:6%;top:57%;width:10%"></div><div class="ln" style="left:24%;top:52%;width:12%"></div><div class="ln" style="left:24%;top:57%;width:9%"></div><div class="ln" style="left:42%;top:52%;width:12%"></div>
+          <div class="hand" style="position:absolute;right:6%;top:52%;font-size:11px;color:#bbb">Vipps · Visa · Mastercard</div>
+          <div class="t" style="left:4%;bottom:3%;font-size:70px;color:#222;letter-spacing:-2px">THE SHACK</div>
+        </div></div>
+      <div><div class="label">Mobile · menu overlay</div>
+        <div class="mob" style="background:var(--yel)">
+          <div class="t" style="left:8%;top:10%;font-size:22px;line-height:1.15">Menu<br>Build<br>Deals<br>Legend<br>Locations<br>Order</div>
+          <div class="bx img" style="right:8%;top:10%;width:30%;height:18%;border-radius:50%"></div>
+          <div class="anno" style="right:6%;top:30%;text-align:right">hover / tap a<br>word = burger<br>swaps</div>
+          <div class="hand" style="position:absolute;left:8%;bottom:6%;font-size:11px">NO / EN · Log in</div>
+        </div></div>
+      <div class="notes"><b>Global:</b>
+        <ol><li>Sticky header: bull logo, store pill, cart count, Order button (always 1 tap from ordering).</li>
+        <li>Full-screen menu overlay (ref video 2) with blurred burger macro behind the links.</li>
+        <li>Cart as side drawer, not a new page. Upsell one dip + drink before checkout.</li>
+        <li>"Skip the show" link in hero for returning users straight to the menu.</li></ol></div>
+    </div>
+  </div>
+
+  <!-- ORDER FLOW -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">11</span><h2>Order flow (inner pages)</h2><span class="sub">immersion on the homepage, speed in ordering</span></div>
+    <div class="row" style="grid-template-columns:repeat(4,1fr)">
+      <div><div class="label">Menu</div><div class="mob">
+        <div style="position:absolute;left:0;right:0;top:4%;display:flex;gap:4px;padding:0 6%;font-size:8px;font-weight:800"><span style="background:#111;color:var(--yel);border-radius:99px;padding:3px 6px">Smash</span><span style="border:1.5px solid #111;border-radius:99px;padding:3px 6px">Chicken</span><span style="border:1.5px solid #111;border-radius:99px;padding:3px 6px">Veggie</span></div>
+        <div class="bx img" style="left:6%;top:11%;width:42%;height:20%"></div><div class="bx img" style="left:52%;top:11%;width:42%;height:20%"></div>
+        <div class="ln" style="left:6%;top:33%;width:30%"></div><div class="ln" style="left:52%;top:33%;width:30%"></div>
+        <div class="bx img" style="left:6%;top:40%;width:42%;height:20%"></div><div class="bx img" style="left:52%;top:40%;width:42%;height:20%"></div>
+        <div class="btn" style="left:6%;right:6%;bottom:4%;height:24px;background:#111;color:var(--yel)">Cart · 2 items · 291,-</div></div></div>
+      <div><div class="label">Product sheet</div><div class="mob">
+        <div class="bx img" style="left:0;right:0;top:0;height:34%;border-radius:0"></div>
+        <div class="t" style="left:6%;top:37%;font-size:13px">Oklahoma Smash</div><div class="ln" style="left:6%;top:43%;width:70%"></div>
+        <div class="hand" style="position:absolute;left:6%;top:48%;font-size:10px">Remove ▾ · Pimp it ▾</div>
+        <div class="ln" style="left:6%;top:55%;width:50%"></div><div class="ln" style="left:6%;top:60%;width:45%"></div><div class="ln" style="left:6%;top:65%;width:55%"></div>
+        <div class="hand" style="position:absolute;left:6%;top:72%;font-size:10px">Make it a meal +59</div>
+        <div class="btn" style="left:6%;right:6%;bottom:4%;height:24px">Add · 195,-</div></div></div>
+      <div><div class="label">Cart drawer</div><div class="mob">
+        <div class="bx" style="left:6%;right:6%;top:6%;height:12%;background:#fff;border:1.5px solid #bbb;border-radius:8px"></div>
+        <div class="bx" style="left:6%;right:6%;top:21%;height:12%;background:#fff;border:1.5px solid #bbb;border-radius:8px"></div>
+        <div class="hand" style="position:absolute;left:6%;top:38%;font-size:10px">Add a dip? Aioli 32 · Chili mayo 32</div>
+        <div class="bx" style="left:6%;right:6%;top:44%;height:9%;background:#fff8dc;border:1.5px dashed #111;border-radius:8px"></div>
+        <div class="hand" style="position:absolute;left:6%;top:58%;font-size:10px">Pickup · Mariero · ASAP ▾</div>
+        <div class="btn" style="left:6%;right:6%;bottom:4%;height:24px">Checkout · 291,-</div></div></div>
+      <div><div class="label">Checkout</div><div class="mob">
+        <div class="hand" style="position:absolute;left:6%;top:5%;font-size:10px">Log in as Legend (earn points)</div>
+        <div class="ln" style="left:6%;top:12%;width:85%"></div><div class="ln" style="left:6%;top:17%;width:85%"></div>
+        <div class="bx" style="left:6%;right:6%;top:26%;height:9%;background:#ff5b24;border:0;border-radius:8px"></div>
+        <div class="hand" style="position:absolute;left:10%;top:28%;font-size:11px;color:#fff;font-weight:700">Pay with Vipps</div>
+        <div class="bx" style="left:6%;right:6%;top:38%;height:9%;background:#fff;border:1.5px solid #111;border-radius:8px"></div>
+        <div class="hand" style="position:absolute;left:10%;top:40%;font-size:11px">Card</div>
+        <div class="anno" style="left:6%;top:56%">same payment<br>provider (Nets)</div></div></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTION -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">12</span><h2>Higgsfield shot list</h2><span class="sub">one locked "look" across every shot</span></div>
+    <table>
+      <tr><th>#</th><th>Shot</th><th>Used in</th><th>Format</th><th>Notes</th></tr>
+      <tr><td>A</td><td>Black Shack box on dark stage, lid opens, burger rises, explodes into layers, reassembles</td><td>01 Hero</td><td>8–10s · 16:9 + 9:16</td><td>Locked camera, centred, slow. Exported to frames for scroll scrub. Needs real box + real burger photos as image references.</td></tr>
+      <tr><td>B</td><td>Smash on the flat top: spatula, sizzle, fat spray</td><td>02 Manifesto</td><td>4s loop</td><td>Plays as normal video, muted.</td></tr>
+      <tr><td>C</td><td>360° turntable per signature burger (x5)</td><td>03 Signature</td><td>6s each</td><td>Identical camera height and lighting so swaps feel seamless.</td></tr>
+      <tr><td>D</td><td>Each ingredient falling and landing, isolated on black (bun, patty, cheese melt, bacon, lettuce, tomato, onion, jalapeño, guac, parmesan, onion rings, sauces)</td><td>04 Builder</td><td>2s each · top-down 3/4</td><td>Only needed if we choose the 2.5D builder (see below).</td></tr>
+      <tr><td>E</td><td>Macro burger close-up, slow drift</td><td>Menu overlay, 404, loaders</td><td>5s loop</td><td>Blurred background plate.</td></tr>
+    </table>
+  </div>
+
+  <!-- DECISION -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">13</span><h2>Key decision: how we build the burger builder</h2></div>
+    <p class="lead" style="margin-top:0">Higgsfield makes <b>video</b>, which is perfect for the hero and fixed scroll scenes. It cannot make an <b>interactive</b> burger: with 10 extras there are over 1,000 combinations, so we can't pre-render every one. The builder needs one of these:</p>
+    <div class="cols" style="margin-top:14px">
+      <div class="card rec">
+        <h3>A. 2.5D layered builder (recommended)</h3>
+        <ul>
+          <li>Each ingredient is a photoreal cutout (Shot D, or a short product photo shoot) stacked in code with drop, squash and shadow physics.</li>
+          <li>Looks ultra real because it is real photography. Fast on mobile.</li>
+          <li>Limit: front 3/4 view only, light "rotate" via subtle parallax, no full 360°.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>B. True real-time 3D (Three.js / WebGL)</h3>
+        <ul>
+          <li>Full 360° rotate, zoom, true explode view.</li>
+          <li>Needs scanned or hand-modelled 3D ingredients (photogrammetry). Realism depends heavily on that budget; cheap models look like plastic.</li>
+          <li>Heavier on older phones, longer build and QA.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:22px">
+      <div class="card">
+        <h3>Tech sketch</h3>
+        <ul>
+          <li>Next.js front end, GSAP ScrollTrigger + Lenis for smooth scroll, canvas frame scrubbing for Higgsfield films.</li>
+          <li>Separate, lighter frame sets for mobile (AVIF, ~120 frames, lazy loaded), plus a reduced-motion fallback (static images).</li>
+          <li>Ordering, Legend login and payments connect to the existing ordering backend, not rebuilt.</li>
+          <li>Headless CMS for menu copy, deals slot and seasonal campaigns.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Open questions before we build</h3>
+        <ol>
+          <li>Builder: option A or B?</li>
+          <li>Which ordering platform runs theshack.no today, and does it have an API we can use? (decides if we keep or rebuild checkout)</li>
+          <li>Can The Shack supply real photos of the box, buns and burgers as Higgsfield references?</li>
+          <li>Languages: Norwegian first with English toggle?</li>
+          <li>Is this a pitch concept first, or a scoped build?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <footer>Rough wireframe for discussion only. Not final layout, copy or visuals. References: theshack.no (current site screenshots), two motion references supplied by Kilowott.</footer>
+</div>
+</body>
+</html>
