@@ -172,7 +172,7 @@ const sigEls = SIG.map((s, i) => {
 })
 sigEls.forEach((e, i) => { if (i) gsap.set([e.img, e.nm, e.c, ...e.bits], { opacity: 0 }) })
 wash('#signature', T.dark, SIG[0].th, 'top 90%', 'top 15%')
-const sigTL = gsap.timeline({ scrollTrigger: { trigger: '#signature', start: 'top top', end: '+=320%', pin: true, scrub: 1, onUpdate: s => { $('.sig-count b').textContent = '0' + (Math.min(3, Math.floor(s.progress * 4 * 0.999)) + 1) } } })
+const sigTL = gsap.timeline({ scrollTrigger: { trigger: '#signature', start: 'top top', end: '+=320%', pin: true, scrub: 1, onUpdate: () => { const t = sigTL.time(); let n = 0; for (let i = 1; i < SIG.length; i++) if (t >= i * 1.4 - .05) n = i; $('.sig-count b').textContent = '0' + (n + 1) } } })
 sigTL.fromTo(sigEls[0].img, { rotation: -6, yPercent: 6 }, { rotation: 4, yPercent: -4, duration: 1, ease: 'none' })
 sigEls.forEach((e, i) => {
   if (!i) return

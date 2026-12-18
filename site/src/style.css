@@ -258,8 +258,8 @@ header nav a:hover::after{transform:scaleX(1)}
 .modal-card img{width:200px;margin-top:-90px}
 .modal-card h3{font-size:46px}
 .modal-card p{margin:0 0 8px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:80;background:var(--ink);color:var(--yel);border:2px solid var(--yel);padding:12px 20px;border-radius:99px;font-weight:800;transition:transform .35s}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,220%);visibility:hidden;z-index:80;background:var(--ink);color:var(--yel);border:2px solid var(--yel);padding:12px 20px;border-radius:99px;font-weight:800;transition:transform .35s,visibility 0s .35s}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .35s}
 .flyer{position:fixed;z-index:85;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
