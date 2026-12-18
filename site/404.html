@@ -11,7 +11,7 @@
 <style>
   body{--bg:#ffc414;--fg:#111;--pat:rgba(17,17,17,.09);--glow:rgba(255,255,255,.4)}
   .nf{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:120px var(--pad) 60px;color:var(--ink)}
-  .nf h1{font-size:clamp(60px,10vw,160px);margin-bottom:20px}
+  .nf h1{font-size:clamp(56px,8.2vw,140px);margin-bottom:20px}
   .nf p{font-size:18px;max-width:420px;margin:0 0 28px}
   .nf .code{font:900 clamp(90px,16vw,240px)/.8 var(--disp);font-stretch:125%;color:transparent;-webkit-text-stroke:3px var(--ink);margin:0 0 10px}
   .nf-img{position:relative;display:grid;place-items:center}
@@ -21,6 +21,7 @@
 </style>
 </head>
 <body>
+<div class="concept" role="note">Concept prototype by Kilowott for The Shack · Not the official website</div>
 <div id="stage" aria-hidden="true"><div id="pattern"></div><div id="glow"></div><div id="grain"></div></div>
 <header><a class="logo" href="index.html" aria-label="The Shack, home">THE<b style="color:#111">SHACK</b></a></header>
 <main class="nf">
@@ -40,7 +41,7 @@
   const i = document.getElementById('nfImg'), [w, h] = sizes['sjefen-oops']
   i.src = 'img/sjefen-oops-900.webp'; i.width = w; i.height = h
   gsap.from(i, { y: 80, rotation: -14, scale: .7, opacity: 0, duration: 1, ease: 'elastic.out(1,.5)' })
-  gsap.from('.nf > div > *', { y: 40, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out' })
+  gsap.from('.nf > div:first-child > *', { y: 40, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out' })
   gsap.to(i, { rotation: 4, y: -10, duration: 1.8, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1 })
 </script>
 </body>

@@ -71,11 +71,11 @@ const stackHeight = L => Math.max(...L.map(l => l.top))
 
 /* ---------- theme washes: one stage, colours blend over half a screen ---------- */
 const T = {
-  dark: { '--bg': '#120f0d', '--fg': '#f6ecd9', '--pat': 'rgba(255,196,20,0.075)', '--glow': 'rgba(255,140,40,0.22)' },
-  grill: { '--bg': '#17110d', '--fg': '#f6ecd9', '--pat': 'rgba(255,196,20,0.07)', '--glow': 'rgba(255,150,60,0.2)' },
-  yellow: { '--bg': '#ffc414', '--fg': '#111111', '--pat': 'rgba(17,17,17,0.09)', '--glow': 'rgba(255,255,255,0.35)' },
-  cream: { '--bg': '#f6ecd9', '--fg': '#111111', '--pat': 'rgba(236,106,88,0.17)', '--glow': 'rgba(255,196,20,0.25)' },
-  night: { '--bg': '#0e0c0b', '--fg': '#f6ecd9', '--pat': 'rgba(255,196,20,0.06)', '--glow': 'rgba(255,196,20,0.12)' }
+  dark: { '--hl': '#ffc414', '--hlc': '#111111', '--bg': '#120f0d', '--fg': '#f6ecd9', '--pat': 'rgba(255,196,20,0.075)', '--glow': 'rgba(255,140,40,0.22)' },
+  grill: { '--hl': '#ffc414', '--hlc': '#111111', '--bg': '#17110d', '--fg': '#f6ecd9', '--pat': 'rgba(255,196,20,0.07)', '--glow': 'rgba(255,150,60,0.2)' },
+  yellow: { '--hl': '#111111', '--hlc': '#ffc414', '--bg': '#ffc414', '--fg': '#111111', '--pat': 'rgba(17,17,17,0.09)', '--glow': 'rgba(255,255,255,0.35)' },
+  cream: { '--hl': '#ffc414', '--hlc': '#111111', '--bg': '#f6ecd9', '--fg': '#111111', '--pat': 'rgba(236,106,88,0.17)', '--glow': 'rgba(255,196,20,0.25)' },
+  night: { '--hl': '#ffc414', '--hlc': '#111111', '--bg': '#0e0c0b', '--fg': '#f6ecd9', '--pat': 'rgba(255,196,20,0.06)', '--glow': 'rgba(255,196,20,0.12)' }
 }
 const SIG = [
   { id: 'sig-smash', name: 'Oklahoma Smash', word: 'Oklahoma', desc: 'Two lacy patties with onions smashed right into the beef, American cheese, pickles and Shack sauce.', price: 169, th: { '--bg': '#b3301d', '--fg': '#fff4e6', '--pat': 'rgba(255,220,170,0.1)', '--glow': 'rgba(255,150,80,0.4)' } },
@@ -172,7 +172,7 @@ const sigEls = SIG.map((s, i) => {
 })
 sigEls.forEach((e, i) => { if (i) gsap.set([e.img, e.nm, e.c, ...e.bits], { opacity: 0 }) })
 wash('#signature', T.dark, SIG[0].th, 'top 90%', 'top 15%')
-const sigTL = gsap.timeline({ scrollTrigger: { trigger: '#signature', start: 'top top', end: '+=320%', pin: true, scrub: 1, onUpdate: () => { const t = sigTL.time(); let n = 0; for (let i = 1; i < SIG.length; i++) if (t >= i * 1.4 - .05) n = i; $('.sig-count b').textContent = '0' + (n + 1) } } })
+const sigTL = gsap.timeline({ scrollTrigger: { trigger: '#signature', start: 'top top', end: '+=320%', pin: true, scrub: 1 }, onUpdate: () => { const t = sigTL.time(); let n = 0; for (let i = 1; i < SIG.length; i++) if (t >= i * 1.4 - .05) n = i; $('.sig-count b').textContent = '0' + (n + 1) } })
 sigTL.fromTo(sigEls[0].img, { rotation: -6, yPercent: 6 }, { rotation: 4, yPercent: -4, duration: 1, ease: 'none' })
 sigEls.forEach((e, i) => {
   if (!i) return
