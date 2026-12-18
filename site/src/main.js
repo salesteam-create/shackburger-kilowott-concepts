@@ -166,32 +166,96 @@ const pokeHero = () => { const [p, t] = heroLines[heroLine++ % heroLines.length]
 $('#heroPortal').addEventListener('click', pokeHero)
 $('#heroPortal').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokeHero() } })
 
+/* the burger: exploded on arrival, scroll stacks it layer by layer */
+const HERO_KEYS = ['bunB', 'patty', 'cheese', 'patty', 'cheese', 'onion', 'pickles', 'lettuce', 'bunT']
+const HERO_LAB = ['Toasted brioche', 'Smashed patty', 'American cheese', 'Second smash', 'More cheese', 'Red onion', 'Dill pickles', 'Crisp iceberg', 'Sesame brioche']
+const HERO_ING = {
+  bunB: ['bun-bottom', .9, 0, .6], patty: ['patty', 1, .34, .74], cheese: ['cheese', 1, .56, .62],
+  onion: ['onion', .88, .5, .62], pickles: ['pickles', .8, .5, .62], lettuce: ['lettuce', 1.02, .45, .6], bunT: ['bun-top', .92, .42, 1]
+}
+const heroStack = $('#heroStack')
+const heroLayers = HERO_KEYS.map((k, i) => {
+  const d = document.createElement('div'); d.className = 'hl'
+  const im = newF(HERO_ING[k][0], 520); if (i === 3) im.style.transform = 'scaleX(-1)'
+  d.appendChild(im)
+  { const l = document.createElement('p'); l.className = 'lab ' + (i % 2 ? 'l' : 'r'); l.innerHTML = '<b></b>'; l.firstChild.textContent = HERO_LAB[i]; d.appendChild(l) }
+  heroStack.appendChild(d); return d
+})
+const heroLabs = heroLayers.map(d => $('.lab', d))
+let heroGap = 40
+function layoutHero() {
+  const W = heroStack.clientWidth
+  let cum = 0, top = 0
+  HERO_KEYS.forEach((k, i) => {
+    const [img, wf, sf, kf] = HERO_ING[k], [nw, nh] = sizes[img]
+    const w = W * wf, h = w * nh / nw, bottom = i === 0 ? 0 : cum - h * sf
+    cum = bottom + h * kf; top = Math.max(top, bottom + h)
+    Object.assign(heroLayers[i].style, { width: w + 'px', left: (W - w) / 2 + 'px', bottom: bottom + 'px', zIndex: i + 1 })
+  })
+  heroStack.style.height = top + 'px'
+  const r = $('#heroBurger').getBoundingClientRect(), hero = $('#hero').getBoundingClientRect()
+  const ceiling = MOBILE ? $('.hero-copy').getBoundingClientRect().bottom - hero.top + 34 : 150
+  const roomAbove = (r.bottom - hero.top) - top - ceiling
+  heroGap = gsap.utils.clamp(10, W * .13, roomAbove / (HERO_KEYS.length - 1))
+}
+gsap.set('#heroBurger', { xPercent: -50 })
+layoutHero()
+const explodeY = i => -i * heroGap
+const explodeR = i => (i % 2 ? -1 : 1) * (2 + (i % 3) * 1.5) * (i === 0 ? 0 : 1)
+gsap.set(heroLayers, { y: explodeY, rotation: explodeR })
+const bobs = heroLayers.map((d, i) => RM ? null : gsap.to($('img', d), { y: -7, duration: 1.6 + (i % 3) * .35, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: i * .12, paused: true }))
+let stacked = false
+const heroTL = gsap.timeline({
+  scrollTrigger: {
+    trigger: '#hero', start: 'top top', end: () => '+=' + innerHeight * 1.3, pin: true, scrub: .8, invalidateOnRefresh: true,
+    onRefreshInit: layoutHero,
+    onUpdate: st => {
+      const p = st.progress
+      bobs.forEach(b => b && (p > .02 ? b.pause() : b.resume()))
+      if (p > .02) gsap.to(heroLayers.map(d => $('img', d)), { y: 0, duration: .3, overwrite: 'auto' })
+      if (p > .94 && !stacked) { stacked = true; heroP.say('Stacked! Now build your own.', 'wow') }
+      if (p < .6) stacked = false
+    },
+    onLeave: () => heroP.hide(),
+    onEnterBack: () => { heroP.show(); setTimeout(() => heroP.say('Welcome back!', 'hello'), 500) }
+  }
+})
+heroTL
+  .to(['.hero-copy', '#stackHint'], { opacity: 0, y: -20, duration: .12 }, 0)
+  .to('.cloud', { opacity: 0, scale: .6, duration: .12 }, 0)
+  .to(heroLabs, { opacity: 1, duration: .1, stagger: .02 }, .04)
+  .to('.hero-type img', { scale: .9, transformOrigin: '50% 0%', duration: 1 }, 0)
+HERO_KEYS.forEach((k, i) => {
+  const at = .14 + i * .085
+  heroTL.to(heroLayers[i], { y: 0, rotation: 0, duration: .22, ease: 'power2.in' }, at)
+  heroTL.to(heroLabs[i], { opacity: 0, x: (i % 2 ? -12 : 12), duration: .08 }, at + .2)
+})
+heroTL.to('#heroBurger', { scaleY: .94, scaleX: 1.03, transformOrigin: '50% 100%', duration: .05, ease: 'power2.out' }, .98)
+  .to('#heroBurger', { scaleY: 1, scaleX: 1, duration: .1, ease: 'elastic.out(1,.4)' }, 1.03)
+  .to('.cloud', { opacity: 1, scale: 1, duration: .1 }, 1.03)
+  .to({}, { duration: .1 })
+
 function heroIntro() {
   const tl = gsap.timeline()
   tl.from('.hero-type img', { yPercent: 40, scale: 1.12, opacity: 0, duration: 1.1, ease: 'power4.out' })
-    .from('.hero-box', { yPercent: 70, rotation: 8, duration: 1.2, ease: 'power4.out' }, '-=.85')
+    .from(heroLayers.map(d => $('img', d)), { opacity: 0, scale: .6, y: 60, duration: .8, ease: 'back.out(1.6)', stagger: .07 }, '-=.8')
     .from('.hero-copy > *', { y: 30, opacity: 0, stagger: .1, duration: .7, ease: 'power3.out' }, '-=.7')
     .from('.cloud', { scale: 0, rotation: -20, duration: .8, ease: 'back.out(2)' }, '-=.5')
     .from('#heroPortal .disc, #heroPortal .rim', { scale: 0, duration: .7, ease: 'back.out(1.8)' }, '-=.7')
+    .add(() => bobs.forEach(b => b && heroTL.scrollTrigger.progress < .02 && b.play()))
     .add(() => heroP.show(), '-=.2')
-    .add(() => heroP.say('Hei! I\'m Sjefen. Hungry?', 'talk'), '+=.5')
-  if (!RM) {
-    gsap.to('.hero-box', { y: -12, rotation: -1.2, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1.4 })
-    gsap.to('.cloud', { y: -8, rotation: 3, duration: 2.1, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2 })
-  }
+    .add(() => heroP.say('Hei! I\'m Sjefen. Scroll and I\'ll stack it.', 'talk'), '+=.5')
+  if (!RM) gsap.to('.cloud', { y: -8, rotation: 3, duration: 2.1, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2 })
 }
 if (!RM && !MOBILE) {
   const hero = $('#hero')
   hero.addEventListener('pointermove', e => {
     const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5
-    gsap.to('.hero-type', { x: -nx * 24, y: -ny * 12, duration: 1, ease: 'power3.out' })
-    gsap.to('.hero-box img', { x: nx * 30, rotation: nx * 4, duration: 1, ease: 'power3.out' })
+    gsap.to('.hero-type img', { x: -nx * 24, y: -ny * 12, duration: 1, ease: 'power3.out' })
+    gsap.to(heroStack, { x: nx * 22, rotation: nx * 3, duration: 1, ease: 'power3.out' })
     heroP.lean(e.clientX)
   })
 }
-gsap.to('.hero-type img', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } })
-gsap.to('.hero-box img', { yPercent: -16, scale: .94, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } })
-ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: '45% top', onLeave: () => heroP.hide(), onEnterBack: () => { heroP.show(); setTimeout(() => heroP.say('Welcome back!', 'hello'), 500) } })
 
 /* ---------- 02 MENU showcase ---------- */
 const ING_ICON = { patty: 'patty', cheese: 'cheese', onion: 'onion', pickles: 'pickles', bacon: 'bacon', lettuce: 'lettuce', tomato: 'tomato', jalapeno: 'jalapeno' }
