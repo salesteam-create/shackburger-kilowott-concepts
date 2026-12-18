@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shack: Wireframe v0.2 with Sjefen</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f4f1ea;--ink:#1b1b1b;--line:#2a2a2a;--mute:#8a857b;--box:#dcd7cc;--box2:#c9c3b6;--yel:#ffc414;--red:#e8573f;--note:#2f5bd3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;background-image:radial-gradient(#d9d3c6 1px,transparent 1px);background-size:22px 22px}
+  .wrap{max-width:1320px;margin:0 auto;padding:48px 28px 120px}
+  h1{font-family:'Archivo Black';font-size:56px;line-height:.95;margin:0 0 12px;letter-spacing:-1px}
+  h2{font-family:'Archivo Black';font-size:28px;margin:0}
+  h3{margin:0 0 6px;font-size:17px}
+  .label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mute);font-weight:800;margin-bottom:6px}
+  .lead{font-size:18px;max-width:880px;line-height:1.5;color:#333}
+  .mark{background:linear-gradient(transparent 55%,var(--yel) 55%);padding:0 3px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .chip{border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;background:#fff}
+  .chip.y{background:var(--yel)}
+  .sec{margin-top:70px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;border-bottom:2px solid var(--line);padding-bottom:10px}
+  .num{font-family:'Archivo Black';font-size:15px;background:var(--ink);color:var(--paper);border-radius:4px;padding:3px 8px;white-space:nowrap}
+  .sec-head .sub{color:var(--mute);font-size:14px;margin-left:auto}
+  .mtag{display:inline-flex;align-items:center;gap:6px;background:var(--yel);border:1.5px solid var(--line);border-radius:99px;padding:2px 10px 2px 4px;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle}
+  .mtag img{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#fff}
+  .row{display:grid;grid-template-columns:1fr 230px 300px;gap:22px;align-items:start}
+  @media(max-width:1100px){.row{grid-template-columns:1fr}}
+  .desk,.mob{background:#fff;border:2px solid var(--line);border-radius:10px;position:relative;overflow:hidden;box-shadow:4px 5px 0 rgba(0,0,0,.12)}
+  .desk{aspect-ratio:16/9.4}
+  .mob{aspect-ratio:9/19.5;border-radius:22px}
+  .dark{background:#1f1f1f;color:#eee}
+  .bx{position:absolute;background:var(--box);border:1.5px solid var(--box2);border-radius:4px}
+  .t{position:absolute;font-family:'Archivo Black';line-height:.95}
+  .ln{position:absolute;height:7px;background:var(--box2);border-radius:3px}
+  .dark .ln{background:#4a4a4a}
+  .btn{position:absolute;background:var(--yel);border:1.5px solid var(--line);border-radius:99px;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#111}
+  .nav{position:absolute;left:0;right:0;top:0;height:9%;display:flex;align-items:center;padding:0 3%;gap:2%;font-size:10px;font-weight:700;z-index:3}
+  .nav .logo{width:22px;height:16px;border-radius:3px;background:currentColor;opacity:.85}
+  .nav .sp{flex:1}
+  .nav .pill{border:1.5px solid currentColor;border-radius:99px;padding:2px 8px}
+  .nav .pill.y{background:var(--yel);color:#111;border-color:#111}
+  .anno{position:absolute;font-family:Kalam,cursive;color:var(--note);font-size:13px;line-height:1.15;z-index:6}
+  .dark .anno{color:#9fb7ff}
+  .pin{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--note);color:#fff;font:700 11px Inter;display:flex;align-items:center;justify-content:center;z-index:7;box-shadow:0 0 0 3px #fff}
+  .notes{background:#fffdf6;border:1.5px dashed var(--line);border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.5}
+  .notes ol,.notes ul{margin:6px 0 0;padding-left:20px}
+  .notes li{margin-bottom:6px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:4px;padding:1px 6px;margin-right:4px}
+  .tag.h{background:#111;color:var(--yel)}
+  .tag.b{background:#e87d0d;color:#fff}
+  .tag.r{background:#6d4aff;color:#fff}
+  /* mascot images */
+  .masc{position:absolute;z-index:5;object-fit:contain;pointer-events:none}
+  .head{position:absolute;z-index:5;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:#fff}
+  .bubble{position:absolute;z-index:6;background:#fff;color:#111;border:2px solid #111;border-radius:14px;padding:5px 9px;font:700 10px Inter;line-height:1.2}
+  .bubble:after{content:"";position:absolute;bottom:-8px;left:16px;border:7px solid transparent;border-top-color:#111;border-bottom:0}
+  /* photoreal burger stack sketch */
+  .stack{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+  .stack i{display:block;border:1.5px solid var(--line);margin:0 auto}
+  .bunT{border-radius:50% 50% 12% 12%/90% 90% 12% 12%;background:#d6a15b}
+  .bunB{border-radius:12% 12% 40% 40%;background:#d6a15b}
+  .pat{border-radius:40%;background:#5a3a28}
+  .chz{background:var(--yel);transform:skewX(-8deg)}
+  .let{background:#86b95b;border-radius:40%}
+  .tom{background:var(--red);border-radius:40%}
+  .bac{background:#b4523a;border-radius:3px}
+  .boxS{position:absolute;left:50%;transform:translateX(-50%);background:#111;border:1.5px solid #555}
+  /* scroll map */
+  .smap{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:10px}
+  .smap div{background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:8px 6px 10px;font-size:11px;font-weight:700;text-align:center;min-height:118px;position:relative}
+  .smap div.on{background:var(--yel)}
+  .smap div.mini{background:#fff7d6}
+  .smap img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line);display:block;margin:8px auto 0;background:#fff}
+  .smap span{display:block;font-weight:400;color:var(--mute);font-size:10px;margin-top:3px}
+  @media(max-width:1000px){.smap{grid-template-columns:repeat(4,1fr)}}
+  table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;border:2px solid var(--line)}
+  th,td{border:1px solid #bbb;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+  td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.sub td{background:#fff7d6;font-weight:800}
+  tr.tot td{background:var(--ink);color:var(--yel);font-weight:800;font-size:15px}
+  tr.opt td{color:#666;font-style:italic}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.cols,.cols3{grid-template-columns:1fr}}
+  .card{background:#fff;border:2px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:4px 5px 0 rgba(0,0,0,.12)}
+  .card.rec{background:#fff8dc}
+  .card p,.card li{font-size:14px;line-height:1.5}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px}
+  @media(max-width:900px){.pipe{grid-template-columns:1fr}}
+  .pipe div{border:2px solid var(--line);background:#fff;padding:14px;position:relative;font-size:13px;line-height:1.45}
+  .pipe div+div{border-left:0}
+  .pipe b{display:block;font-family:'Archivo Black';font-size:15px;margin-bottom:6px}
+
+  /* continuous flow strip */
+  .flow{display:grid;grid-template-columns:440px 1fr;gap:28px;align-items:start}
+  @media(max-width:1000px){.flow{grid-template-columns:1fr}}
+  .strip{position:relative;height:2600px;border:2px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:4px 5px 0 rgba(0,0,0,.12);
+    background:linear-gradient(180deg,#0e0e0e 0%,#151311 9%,#2a2112 16%,#1a1712 21%,#7a2a1f 27%,#d9503b 31%,#e07b2e 36%,#5d8f3a 41%,#2a1d17 47%,#161513 51%,#1f1a14 62%,#3a2a18 66%,#ffc414 72%,#ffc414 79%,#efe9dc 84%,#e8e2d4 88%,#2a2a2a 93%,#0e0e0e 100%)}
+  .strip .z{position:absolute;left:12px;font:800 10px Inter;letter-spacing:1.2px;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.85);color:#111;z-index:4}
+  .strip .o{position:absolute;z-index:3}
+  .strip .carry{position:absolute;left:50%;width:2px;border-left:2px dashed rgba(255,255,255,.55);z-index:2}
+  .strip .tx{position:absolute;font-family:'Archivo Black';z-index:3;line-height:.95}
+  .handoff{counter-reset:h}
+  .handoff li{margin-bottom:12px;font-size:14px;line-height:1.5;list-style:none;position:relative;padding-left:34px}
+  .handoff li:before{counter-increment:h;content:counter(h);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--yel);font:800 12px Inter;display:flex;align-items:center;justify-content:center}
+  .handoff li>b:first-child{display:block}
+  .flowbar{margin-top:12px;display:flex;gap:10px;align-items:center;font-size:13px;background:#111;color:#eee;border-radius:8px;padding:8px 12px}
+  .flowbar b{color:var(--yel)}
+  footer{margin-top:80px;font-size:13px;color:var(--mute);border-top:1.5px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">Wireframe v0.2 · Kilowott for The Shack · with mascot "Sjefen"</div>
+  <h1>THE SHACK<br>Scroll experience + Sjefen</h1>
+  <p class="lead">Same scroll story we agreed in v0.1, now with Sjefen built in and <b>one seamless flow</b> from top to bottom (see 00b). The <span class="mark">burger stays the star</span> and is rendered photoreal in Blender. Sjefen is a fully animated, interactive 2D character who <b>only shows up at five key moments</b>: loading, building your burger, levelling up as a Legend, the footer, and small reactions like "added to cart". Cartoon bull plus photoreal food is a deliberate contrast that makes both stand out.</p>
+  <div class="chips">
+    <span class="chip y">Scroll-driven, start to finish</span>
+    <span class="chip y">Sjefen: interactive, 5 moments</span>
+    <span class="chip y">Photoreal burger: Blender + Higgsfield</span>
+    <span class="chip">Credit budget: ~350 of 500 max</span>
+    <span class="chip">Mobile first</span>
+  </div>
+
+  <!-- SCROLL MAP -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">00</span><h2>Scroll map: where Sjefen appears</h2><span class="sub">yellow = Sjefen moment · cream = tiny cameo · white = no mascot</span></div>
+    <div class="smap">
+      <div class="on">Preloader<span>smashing a patty</span><img src="../mascot/higgsfield/crops/m-focused.jpg" alt=""></div>
+      <div>01 Hero film<span>photoreal burger only</span></div>
+      <div>02 Manifesto<span>type + smash loop</span></div>
+      <div>03 Signature<span>colour worlds</span></div>
+      <div class="on">04 Build with Sjefen<span>main interaction</span><img src="../mascot/higgsfield/crops/m-happy.jpg" alt=""></div>
+      <div>05 Sides<span>quick add</span></div>
+      <div class="mini">06 Deals<span>seasonal outfit (optional)</span></div>
+      <div class="on">07 Bli Legende<span>levels up on scroll</span><img src="../mascot/higgsfield/crops/m-cool.jpg" alt=""></div>
+      <div>08 Locations<span>map</span></div>
+      <div>09 Perks<span>student, B2B, gift</span></div>
+      <div class="on">10 Footer<span>peeks + waves</span><img src="../mascot/higgsfield/crops/m-happy.jpg" alt=""></div>
+      <div class="mini">Micro<span>cart, 404, closed</span><img src="../mascot/higgsfield/crops/m-oops.jpg" alt=""></div>
+    </div>
+    <p class="anno" style="position:static;margin-top:10px;font-size:16px">Rule: never a floating "helper" that follows you around the site. He appears, does his thing, then gets out of the way.</p>
+  </div>
+
+
+  <!-- SEAMLESS FLOW -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">00b</span><h2>One continuous scroll: how sections flow into each other</h2><span class="sub">no hard cuts, no floating blocks</span></div>
+    <p class="lead" style="margin-top:0">The site is designed as <b>one stage</b>, not stacked sections. The wireframes below are split up only so they're easier to read. In the real site, every section <b>hands an object to the next one</b> and the background <b>washes</b> from one colour to the next over half a screen of scroll. It never cuts.</p>
+    <div class="flow" style="margin-top:18px">
+      <div class="strip">
+        <!-- zone labels -->
+        <span class="z" style="top:10px">Preloader</span>
+        <span class="z" style="top:150px">01 Hero film</span>
+        <span class="z" style="top:600px">02 Manifesto</span>
+        <span class="z" style="top:760px">03 Signature worlds</span>
+        <span class="z" style="top:1240px">04 Build with Sjefen</span>
+        <span class="z" style="top:1520px">05 Sides · 06 Deals</span>
+        <span class="z" style="top:1820px">07 Bli Legende</span>
+        <span class="z" style="top:2160px">08 Locations · 09 Perks</span>
+        <span class="z" style="top:2440px">10 Footer</span>
+        <!-- preloader -->
+        <img class="o head" src="../mascot/higgsfield/crops/m-focused.jpg" style="left:180px;top:40px;width:80px;height:80px" alt="">
+        <div class="o" style="left:206px;top:126px;width:28px;height:9px;background:#5a3826;border-radius:40%;border:1.5px solid #111"></div>
+        <!-- hero box + burger -->
+        <div class="o" style="left:150px;top:420px;width:140px;height:44px;background:#000;border:1.5px solid #555"></div>
+        <div class="o stack" style="top:250px;gap:8px"><i class="bunT" style="width:110px;height:36px"></i><i class="bac" style="width:108px;height:8px"></i><i class="chz" style="width:102px;height:6px"></i><i class="pat" style="width:106px;height:15px"></i><i class="bunB" style="width:102px;height:17px"></i></div>
+        <div class="tx" style="left:24px;top:200px;font-size:20px;color:#eee">SMASHED.<br><span style="color:var(--yel)">LEGENDARY.</span></div>
+        <!-- manifesto -->
+        <div class="tx" style="left:24px;top:630px;font-size:22px;color:#eee">NO SHORTCUTS.<br>JUST SMASH.</div>
+        <div class="o" style="left:0;right:0;top:700px;height:22px;background:#111;color:var(--yel);font:800 11px 'Archivo Black';white-space:nowrap;overflow:hidden;padding-top:5px">&nbsp;SMASH ★ ROGALAND ★ SMASH ★ ROGALAND ★ SMASH ★</div>
+        <!-- signature: the same burger stays pinned while colours wash -->
+        <div class="o stack" style="top:820px;gap:3px"><i class="bunT" style="width:110px;height:36px"></i><i class="let" style="width:114px;height:8px"></i><i class="chz" style="width:104px;height:6px"></i><i class="pat" style="width:108px;height:16px"></i><i class="bunB" style="width:104px;height:17px"></i></div>
+        <div class="tx" style="left:24px;top:960px;font-size:14px;color:#111">Oklahoma Smash →<br>Chicken → Veggie</div>
+        <!-- explode into tray -->
+        <div class="o" style="left:150px;top:1110px;width:24px;height:9px;background:#86b95b;border-radius:40%;transform:rotate(-20deg)"></div>
+        <div class="o" style="left:250px;top:1140px;width:24px;height:8px;background:var(--yel);transform:rotate(15deg)"></div>
+        <div class="o" style="left:200px;top:1170px;width:30px;height:11px;background:#5a3826;border-radius:40%"></div>
+        <!-- builder counter continues through sides/deals -->
+        <div class="o" style="left:0;right:0;top:1440px;height:14px;background:#6b4a2b"></div>
+        <div class="o stack" style="left:150px;top:1320px;gap:3px"><i class="bunT" style="width:80px;height:26px;opacity:.4"></i><i class="chz" style="width:74px;height:5px"></i><i class="pat" style="width:78px;height:12px"></i><i class="bunB" style="width:74px;height:13px"></i></div>
+        <img class="o" src="../mascot/higgsfield/crops/m-main.png" style="left:250px;top:1270px;width:120px" alt="">
+        <div class="o" style="left:250px;top:1530px;width:46px;height:40px;background:#e8b04a;border:1.5px solid #111;border-radius:4px"></div>
+        <div class="o" style="left:310px;top:1548px;width:26px;height:22px;background:#f1e7cf;border:1.5px solid #111;border-radius:50%"></div>
+        <div class="o" style="left:60px;top:1600px;width:150px;height:56px;background:#111;border:1.5px solid var(--yel);border-radius:6px;color:var(--yel);font:800 11px Inter;padding:8px">JULEMENY<br><span style="color:#aaa;font-weight:400">slides in on the counter</span></div>
+        <!-- cheese drip wipe into legend -->
+        <svg class="o" style="left:0;top:1740px;width:100%;height:80px" viewBox="0 0 440 80" preserveAspectRatio="none"><path d="M0,80 V30 C30,30 30,70 50,70 C70,70 60,20 100,22 C130,24 120,60 150,60 C180,60 170,15 220,18 C260,20 250,72 280,72 C310,72 300,25 340,24 C380,24 370,55 400,55 C425,55 430,30 440,30 V80 Z" fill="#ffc414"/></svg>
+        <img class="o head" src="../mascot/higgsfield/crops/m-cool.jpg" style="left:170px;top:1880px;width:100px;height:100px" alt="">
+        <div class="tx" style="left:24px;top:2000px;font-size:22px;color:#111">BLI LEGENDE!</div>
+        <!-- pendant becomes pin -->
+        <div class="o" style="left:212px;top:2090px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid #111"></div>
+        <div class="o" style="left:110px;top:2140px;width:10px;height:10px;border-radius:50%;background:var(--yel);border:2px solid #111"></div>
+        <div class="o" style="left:300px;top:2180px;width:10px;height:10px;border-radius:50%;background:var(--yel);border:2px solid #111"></div>
+        <div class="o" style="left:24px;top:2250px;right:24px;height:60px;display:flex;gap:8px"><div style="flex:1;background:#fff;border:1.5px solid #111;border-radius:6px"></div><div style="flex:1;background:#fff;border:1.5px solid #111;border-radius:6px"></div><div style="flex:1;background:#fff;border:1.5px solid #111;border-radius:6px"></div></div>
+        <img class="o" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:250px;top:2470px;width:80px;border-radius:50% 50% 0 0" alt="">
+        <div class="tx" style="left:16px;top:2530px;font-size:50px;color:#2a2a2a">THE SHACK</div>
+        <!-- carry lines -->
+        <div class="carry" style="top:128px;height:120px"></div>
+        <div class="carry" style="top:470px;height:340px"></div>
+        <div class="carry" style="top:1000px;height:300px"></div>
+      </div>
+      <div>
+        <div class="label">The handoffs (what carries you from one section to the next)</div>
+        <ol class="handoff">
+          <li><b>Preloader → Hero</b>The patty Sjefen smashes drops out of frame and lands inside the Shack box. Match cut into frame 1 of the burger film.</li>
+          <li><b>Hero → Manifesto</b>The burger reassembles and sinks into the box. The lid closes to black, and the manifesto words rise out of that same darkness. No colour change yet.</li>
+          <li><b>Manifesto → Signature worlds</b>The warm glow behind the type spreads until it <i>becomes</i> the first colour world. The burger stays pinned in the centre and morphs between signature burgers while the background washes red → orange → green.</li>
+          <li><b>Signature → Build with Sjefen</b>The last burger explodes into its layers. They fall and land on Sjefen's counter as the ingredient tray. The colour cools back to the dark stage, and Sjefen jumps in catching the top bun.</li>
+          <li><b>Builder → Sides → Deals</b>"Make it a meal": the camera slides sideways along the <b>same counter</b>. Fries and dips slide in, then the seasonal deal tray. One surface, three sections.</li>
+          <li><b>Deals → Bli Legende</b>Melted cheese drips down from the top and floods the screen yellow (your Molten reference, used as a transition). Sjefen appears in that yellow and levels up.</li>
+          <li><b>Legende → Locations</b>The pendant on Sjefen's chain drops and becomes the first map pin. Zoom out to all Shack locations.</li>
+          <li><b>Locations → Perks → Footer</b>The map fades to cream and the perk cards rise. Then everything sinks into the black footer, and the giant wordmark slides up with Sjefen peeking over it.</li>
+        </ol>
+        <div class="card" style="margin-top:16px"><h3>Rules that keep it one piece</h3>
+          <ul>
+            <li><b>One stage, one light:</b> the same warm studio light and dark base from hero to builder. Colour worlds are light washes on that stage, not new pages.</li>
+            <li><b>Every transition carries an object:</b> a patty, the burger, ingredients, the counter, cheese, the pendant. Nothing just appears.</li>
+            <li><b>No hard edges:</b> colour changes blend over ~50% of a screen height. No boxed sections, no visible section borders.</li>
+            <li><b>Same grid and type</b> everywhere: one left text column, one centre stage, one header that never changes.</li>
+            <li><b>One scroll engine</b> (Lenis + GSAP) runs the whole page, so speed and easing feel the same in every section.</li>
+            <li><b>A thin scroll-progress rail</b> on the right runs top to bottom as a single line.</li>
+          </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRELOADER -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">P</span><h2>Preloader: "Sjefen is firing up the grill"<span class="mtag"><img src="../mascot/higgsfield/crops/m-focused.jpg" alt="">Sjefen</span></h2><span class="sub">2 to 4 s while the burger frames load</span></div>
+    <div class="row">
+      <div><div class="label">Desktop</div>
+        <div class="desk dark">
+          <img class="masc" src="../mascot/higgsfield/crops/m-focused.jpg" style="left:39%;top:14%;width:22%;border-radius:50%;border:2px solid #555" alt="">
+          <div class="bx" style="left:35%;top:62%;width:30%;height:3%;background:#333;border:0;border-radius:99px"></div>
+          <div class="bx" style="left:35%;top:62%;width:19%;height:3%;background:var(--yel);border:0;border-radius:99px"></div>
+          <div class="t" style="left:0;right:0;top:69%;text-align:center;font-size:22px;color:var(--yel)">64%</div>
+          <div class="anno" style="left:66%;top:22%">smashes a patty on every<br>loading step, sizzle sound<br>(muted by default)</div>
+          <div class="anno" style="left:6%;top:78%">tap / click him = he flips the patty early (tiny easter egg)</div>
+        </div></div>
+      <div><div class="label">Mobile</div>
+        <div class="mob dark">
+          <img class="masc" src="../mascot/higgsfield/crops/m-focused.jpg" style="left:20%;top:26%;width:60%;border-radius:50%" alt="">
+          <div class="bx" style="left:20%;top:58%;width:60%;height:1.5%;background:var(--yel);border:0;border-radius:99px"></div>
+          <div class="t" style="left:0;right:0;top:62%;text-align:center;font-size:18px;color:var(--yel)">64%</div>
+        </div></div>
+      <div class="notes"><span class="tag r">RIVE</span> animated loop driven by real load progress. Hand-off to the hero: the last smash cuts straight into the first frame of the burger film.<br><br>Returning visitors (frames cached) skip it.</div>
+    </div>
+    <div class="flowbar">Hands off to Hero: <b>the smashed patty drops into the Shack box</b></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">01</span><h2>Hero: photoreal "box opens" scroll film</h2><span class="sub">pinned ~400vh · no mascot</span></div>
+    <div class="row">
+      <div><div class="label">Desktop · ~60% scroll</div>
+        <div class="desk dark">
+          <div class="nav" style="color:#eee"><div class="logo"></div><div class="sp"></div><span>Menu</span><span>Build</span><span>Legend</span><span class="pill">Mariero ▾</span><span class="pill y">Order</span></div>
+          <div class="bx" style="left:0;right:0;top:9%;bottom:0;background:radial-gradient(circle at 50% 55%,#4a3a14,#161616 70%);border:0"></div>
+          <div class="t" style="left:5%;top:20%;font-size:34px;color:#eee">SMASHED.<br>STACKED.<br><span style="color:var(--yel)">LEGENDARY.</span></div>
+          <div class="stack" style="top:14%;gap:7px"><i class="bunT" style="width:120px;height:42px"></i><i class="let" style="width:124px;height:8px"></i><i class="bac" style="width:118px;height:9px"></i><i class="chz" style="width:112px;height:7px"></i><i class="pat" style="width:116px;height:17px"></i><i class="chz" style="width:112px;height:7px"></i><i class="pat" style="width:116px;height:17px"></i><i class="bunB" style="width:112px;height:20px"></i></div>
+          <div class="boxS" style="bottom:6%;width:150px;height:46px"></div>
+          <div class="anno" style="right:4%;top:18%">· Brioche bun<br>· Iceberg<br>· Crispy bacon<br>· 2x cheddar<br>· Smashed patty x2</div>
+          <div class="btn" style="left:5%;bottom:10%;width:90px;height:22px">Order now</div>
+        </div></div>
+      <div><div class="label">Mobile · 9:16 render</div>
+        <div class="mob dark">
+          <div class="t" style="left:8%;top:9%;font-size:20px;color:#eee">SMASHED.<br><span style="color:var(--yel)">LEGENDARY.</span></div>
+          <div class="stack" style="top:30%;gap:6px"><i class="bunT" style="width:90px;height:32px"></i><i class="bac" style="width:88px;height:7px"></i><i class="chz" style="width:84px;height:6px"></i><i class="pat" style="width:88px;height:13px"></i><i class="bunB" style="width:84px;height:15px"></i></div>
+          <div class="boxS" style="bottom:16%;width:110px;height:36px"></div>
+          <div class="btn" style="left:8%;right:8%;bottom:4%;height:28px">Order now</div>
+        </div></div>
+      <div class="notes"><b>Same choreography as v0.1:</b> closed box → lid lifts → burger rises → exploded view with labels → slams back together → CTA.<br><br><span class="tag b">BLENDER</span> rendered as an image sequence (not AI video), so every frame is under control and scrubs perfectly with scroll. Separate 16:9 and 9:16 renders.<br><br><span class="tag h">HIGGSFIELD</span> used for the look: lighting, steam, mood keyframes that Blender matches.</div>
+    </div>
+    <div class="flowbar">Hands off to Manifesto: <b>burger sinks into the box, lid closes to black, words rise from the dark</b></div>
+  </div>
+
+  <!-- 02 + 03 compact -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">02–03</span><h2>Manifesto + signature burger colour worlds</h2><span class="sub">unchanged from v0.1 · no mascot</span></div>
+    <div class="cols">
+      <div class="card"><h3>02 Manifesto</h3><p>"NO SHORTCUTS. JUST SMASH." Words rise on scroll, marquee speed follows scroll speed.</p><p><span class="tag h">HIGGSFIELD</span> 5 s smash-on-the-grill video loop (Kling 3.0 Turbo, 1080p).</p></div>
+      <div class="card"><h3>03 Signature burgers</h3><p>Pinned. Each burger owns a colour world (Smash red, Chicken orange, Veggie green, Ribs brown, Seasonal yellow) with floating ingredients.</p><p><span class="tag b">BLENDER</span> turntable of each burger, built from the same ingredient models as the builder, so it costs 0 credits.</p></div>
+    </div>
+    <div class="flowbar">Glow becomes colour world · burger stays pinned · hands off to Builder: <b>last burger explodes, layers land on Sjefen's counter</b></div>
+  </div>
+
+  <!-- 04 BUILDER -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>Build with Sjefen<span class="mtag"><img src="../mascot/higgsfield/crops/m-happy.jpg" alt="">main moment</span></h2><span class="sub">the centrepiece · pinned section + /build page</span></div>
+    <div class="row">
+      <div><div class="label">Desktop · step "Pimp it"</div>
+        <div class="desk dark">
+          <div class="nav" style="color:#eee"><div class="logo"></div><div class="sp"></div><span class="pill">Mariero ▾</span><span class="pill y">237,- · Add</span></div>
+          <div class="bx" style="left:0;right:0;top:9%;bottom:0;background:radial-gradient(circle at 40% 60%,#3a3020,#151515 70%);border:0"></div>
+          <!-- counter -->
+          <div class="bx" style="left:0;right:0;bottom:17%;height:4%;background:#6b4a2b;border:0"></div>
+          <!-- photoreal 3D burger -->
+          <div class="stack" style="left:34%;top:20%;gap:4px">
+            <i class="bunT" style="width:130px;height:44px;opacity:.35;outline:2px dashed var(--yel);outline-offset:6px"></i>
+            <i class="tom" style="width:132px;height:9px;transform:translateY(-16px) rotate(-6deg)"></i>
+            <i class="let" style="width:138px;height:10px"></i><i class="bac" style="width:132px;height:9px"></i><i class="chz" style="width:126px;height:8px"></i><i class="pat" style="width:132px;height:20px"></i><i class="bunB" style="width:126px;height:22px"></i>
+          </div>
+          <div class="anno" style="left:5%;top:14%">photoreal 3D burger<br>(Blender models, live)<br>drag to rotate 360°</div>
+          <!-- mascot -->
+          <img class="masc" src="../mascot/higgsfield/crops/m-main.png" style="left:57%;top:16%;width:19%" alt="">
+          <div class="bubble" style="left:56%;top:12%">Tomato? Fresh choice. 🍅</div>
+          <div class="anno" style="left:76%;top:34%">Sjefen tosses each<br>ingredient onto<br>the stack</div>
+          <!-- ingredient tray -->
+          <div style="position:absolute;left:4%;right:4%;bottom:3%;height:12%;display:flex;gap:1.5%;z-index:6">
+            <div style="flex:1;border:1.5px solid var(--yel);border-radius:8px;font-size:9px;font-weight:700;color:var(--yel);display:flex;align-items:center;justify-content:center">Bacon +25</div>
+            <div style="flex:1;border:1.5px solid #555;border-radius:8px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center">Guac +25</div>
+            <div style="flex:1;border:1.5px solid var(--yel);border-radius:8px;font-size:9px;font-weight:700;color:var(--yel);display:flex;align-items:center;justify-content:center">Tomato</div>
+            <div style="flex:1;border:1.5px solid #555;border-radius:8px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center">Jalapeños +17</div>
+            <div style="flex:1;border:1.5px solid #555;border-radius:8px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center">Parmesan +25</div>
+            <div style="flex:1.4;background:var(--yel);color:#111;border-radius:8px;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center">🎲 Sjefen, surprise me</div>
+          </div>
+          <div class="anno" style="left:30%;bottom:16%">drag a chip onto the burger, or tap it</div>
+          <div class="hand" style="position:absolute;right:4%;top:12%;font:700 10px Kalam;color:#aaa">Bun ✓ · Patty ✓ · Cheese ✓ · <span style="color:var(--yel)">Pimp</span> · Sauce · Name</div>
+          <div class="pin" style="left:28%;top:20%">1</div><div class="pin" style="left:62%;top:9.5%">2</div><div class="pin" style="left:2%;bottom:17%">3</div>
+        </div></div>
+      <div><div class="label">Mobile</div>
+        <div class="mob dark">
+          <div class="nav" style="color:#eee;height:6%"><div class="logo"></div><div class="sp"></div><span class="pill y">237,-</span></div>
+          <div class="stack" style="left:42%;top:14%;gap:3px"><i class="bunT" style="width:90px;height:30px;opacity:.35"></i><i class="let" style="width:94px;height:8px"></i><i class="bac" style="width:90px;height:7px"></i><i class="chz" style="width:86px;height:6px"></i><i class="pat" style="width:90px;height:14px"></i><i class="bunB" style="width:86px;height:15px"></i></div>
+          <img class="masc" src="../mascot/higgsfield/crops/m-main.png" style="right:2%;top:24%;width:36%" alt="">
+          <div class="bubble" style="left:6%;top:41%">Respect. 🔥</div>
+          <div class="bx" style="left:0;right:0;bottom:0;height:42%;background:#2a2a2a;border:0;border-radius:18px 18px 0 0"></div>
+          <div class="t" style="left:8%;bottom:33%;font-size:12px;color:#eee">4 · Pimp it</div>
+          <div style="position:absolute;left:8%;right:8%;bottom:15%;display:flex;flex-wrap:wrap;gap:4px;font-size:8px;font-weight:700;color:#ddd">
+            <span style="border:1.5px solid var(--yel);color:var(--yel);border-radius:99px;padding:3px 6px">Bacon +25</span><span style="border:1.5px solid #555;border-radius:99px;padding:3px 6px">Guac +25</span><span style="border:1.5px solid #555;border-radius:99px;padding:3px 6px">Jalapeños</span><span style="background:var(--yel);color:#111;border-radius:99px;padding:3px 6px">🎲 Surprise me</span>
+          </div>
+          <div class="btn" style="left:8%;right:8%;bottom:4%;height:26px">Next: Sauce →</div>
+        </div></div>
+      <div class="notes"><ol>
+        <li><b>Stage:</b> real-time photoreal 3D burger (Blender models with baked textures). Ingredients drop with weight, cheese drapes, top bun lands on "Done".</li>
+        <li><b>Sjefen</b> stands behind the counter, reacts to every pick, tosses ingredients in, and gives short tips. His eyes follow your cursor (or phone tilt).</li>
+        <li><b>"Surprise me":</b> Sjefen builds a burger for you from today's real menu and prices.</li></ol>
+        <b>Finish:</b> name it, Sjefen stamps it "Legend-approved", share card, add to cart. Legends can save it.</div>
+    </div>
+
+    <div class="label" style="margin-top:22px">Interaction map: what you do → what Sjefen does</div>
+    <table>
+      <tr><th>User action</th><th>Sjefen reaction</th><th>Expression</th></tr>
+      <tr><td>Arrives at the section</td><td>Jumps in, waves: "Let's build a legend."</td><td>Happy hello</td></tr>
+      <tr><td>Moves cursor / tilts phone</td><td>Eyes and head follow</td><td>Idle</td></tr>
+      <tr><td>Picks patty / double patty</td><td>Smashes it on the grill, then tosses it on</td><td>Focused smashing</td></tr>
+      <tr><td>Adds lots of extras (5+)</td><td>Shades drop down: "Okay, Legend."</td><td>Cool</td></tr>
+      <tr><td>Removes everything / odd combo</td><td>Double take, burger wobbles</td><td>Surprised oops</td></tr>
+      <tr><td>Clicks / taps Sjefen</td><td>Random line or fact about an ingredient (allergens on request)</td><td>Wink</td></tr>
+      <tr><td>Idle 10 s</td><td>Juggles a bun, taps foot</td><td>Happy</td></tr>
+      <tr><td>Adds to cart</td><td>Celebration jump, confetti of sesame seeds</td><td>Happy</td></tr>
+    </table>
+    <div class="flowbar">Hands off to Sides: <b>camera slides along the same counter, "make it a meal"</b></div>
+  </div>
+
+  <!-- 05-07 -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">05–07</span><h2>Sides · Deals · Bli Legende<span class="mtag"><img src="../mascot/higgsfield/crops/m-cool.jpg" alt="">Legend</span></h2><span class="sub">Sjefen only in Legende (+ optional seasonal cameo)</span></div>
+    <div class="row">
+      <div><div class="label">Desktop · Bli Legende, mid-scroll</div>
+        <div class="desk" style="background:var(--yel)">
+          <div class="t" style="left:5%;top:10%;font-size:30px">BLI LEGENDE!</div>
+          <div class="ln" style="left:5%;top:24%;width:30%;background:#111;opacity:.3"></div>
+          <!-- tiers -->
+          <div style="position:absolute;left:5%;right:5%;top:34%;height:44%;display:flex;gap:3%;z-index:2">
+            <div style="flex:1;background:#fff;border:2px solid #111;border-radius:10px;opacity:.55;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:13px">1 · Kalv</div><img class="head" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:25%;top:10%;width:50%;aspect-ratio:1" alt=""></div>
+            <div style="flex:1;background:#fff;border:2px solid #111;border-radius:10px;opacity:.55;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:13px">2 · Okse</div><img class="head" src="../mascot/higgsfield/crops/m-focused.jpg" style="left:25%;top:10%;width:50%;aspect-ratio:1" alt=""></div>
+            <div style="flex:1.3;background:#111;border:2px solid #111;border-radius:10px;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:15px;color:var(--yel)">3 · LEGENDE</div><img class="head" src="../mascot/higgsfield/crops/m-cool.jpg" style="left:22%;top:6%;width:56%;aspect-ratio:1;border-color:var(--yel)" alt=""></div>
+          </div>
+          <div class="bx" style="left:5%;top:84%;width:60%;height:3%;background:#fff;border:1.5px solid #111;border-radius:99px"></div>
+          <div class="bx" style="left:5%;top:84%;width:42%;height:3%;background:#111;border:0;border-radius:99px"></div>
+          <div class="btn" style="right:5%;top:82%;width:110px;height:24px;background:#111;color:var(--yel)">Join free</div>
+          <div class="anno" style="right:5%;top:10%">as you scroll, Sjefen grows up:<br>calf → bull → shades + chain drop on</div>
+        </div></div>
+      <div><div class="label">Mobile</div>
+        <div class="mob" style="background:var(--yel)">
+          <div class="t" style="left:8%;top:6%;font-size:18px">BLI<br>LEGENDE!</div>
+          <img class="head" src="../mascot/higgsfield/crops/m-cool.jpg" style="left:22%;top:22%;width:56%;aspect-ratio:1" alt="">
+          <div class="t" style="left:0;right:0;top:52%;text-align:center;font-size:14px">LEGENDE</div>
+          <div class="hand" style="position:absolute;left:8%;right:8%;top:58%;font:12px Kalam;text-align:center">6 / 10 visits to free burger</div>
+          <div class="btn" style="left:10%;right:10%;bottom:6%;height:26px;background:#111;color:var(--yel)">Join free</div>
+        </div></div>
+      <div class="notes"><b>Sides (05):</b> quick-add rail, no mascot.<br><b>Deals (06):</b> CMS slot. Optional seasonal Sjefen (Santa hat for Julemeny) as a small sticker, not an animation.<br><b>Legende (07):</b> the tier ladder <i>is</i> Sjefen growing up, scrubbed by scroll. Logged-in members see their own tier and progress.</div>
+    </div>
+    <div class="flowbar">Deals → Legende: <b>cheese drip floods the screen yellow</b> · Legende → Locations: <b>chain pendant becomes the first map pin</b></div>
+  </div>
+
+  <!-- 08-10 -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">08–10</span><h2>Locations · Perks · Footer<span class="mtag"><img src="../mascot/higgsfield/crops/m-happy.jpg" alt="">footer</span></h2></div>
+    <div class="row">
+      <div><div class="label">Desktop · footer</div>
+        <div class="desk">
+          <div class="bx" style="left:4%;top:5%;width:29%;height:26%;background:#fff;border:2px solid #111;border-radius:8px"></div>
+          <div class="bx" style="left:35.5%;top:5%;width:29%;height:26%;background:#fff;border:2px solid #111;border-radius:8px"></div>
+          <div class="bx" style="left:67%;top:5%;width:29%;height:26%;background:#fff;border:2px solid #111;border-radius:8px"></div>
+          <div class="t" style="left:6%;top:9%;font-size:12px">-20% STUDENT</div><div class="t" style="left:37.5%;top:9%;font-size:12px">COMPANY DEAL</div><div class="t" style="left:69%;top:9%;font-size:12px">GIFT CARD</div>
+          <div class="bx" style="left:0;right:0;top:38%;bottom:0;background:#111;border:0"></div>
+          <div class="ln" style="left:6%;top:44%;width:12%"></div><div class="ln" style="left:6%;top:49%;width:10%"></div><div class="ln" style="left:24%;top:44%;width:12%"></div>
+          <img class="masc" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:58%;top:52%;width:15%;border-radius:50% 50% 0 0;z-index:2" alt="">
+          <div class="t" style="left:4%;bottom:3%;font-size:70px;color:#2a2a2a;letter-spacing:-2px;z-index:3">THE SHACK</div>
+          <div class="bubble" style="left:72%;top:50%">Ha det! Come back hungry.</div>
+          <div class="anno" style="left:28%;top:56%;color:#9fb7ff">peeks over the wordmark,<br>waves · click = jump + back to top</div>
+        </div></div>
+      <div><div class="label">Micro moments</div>
+        <div class="mob">
+          <img class="head" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:8%;top:6%;width:26%;aspect-ratio:1" alt="">
+          <div class="hand" style="position:absolute;left:38%;top:9%;font:12px Kalam">Added to cart:<br>quick jump</div>
+          <img class="head" src="../mascot/higgsfield/crops/m-oops.jpg" style="left:8%;top:28%;width:26%;aspect-ratio:1" alt="">
+          <div class="hand" style="position:absolute;left:38%;top:31%;font:12px Kalam">404 / sold out /<br>payment error</div>
+          <img class="head" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:8%;top:50%;width:26%;aspect-ratio:1;filter:grayscale(1) brightness(.8)" alt="">
+          <div class="hand" style="position:absolute;left:38%;top:53%;font:12px Kalam">Store closed:<br>sleeping, "opens 11:00"</div>
+          <img class="head" src="../mascot/higgsfield/crops/m-cool.jpg" style="left:8%;top:72%;width:26%;aspect-ratio:1" alt="">
+          <div class="hand" style="position:absolute;left:38%;top:75%;font:12px Kalam">Order confirmed:<br>shades on</div>
+        </div></div>
+      <div class="notes"><b>Locations (08):</b> map + live open status, no mascot. Closed stores show a tiny sleeping Sjefen icon.<br><br><b>Footer (10):</b> the goodbye moment.<br><br><b>Micro moments:</b> small (64 to 120 px) reactions, under 1 s, never blocking the order flow.</div>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">11</span><h2>How we make it: Higgsfield + Blender + Rive</h2></div>
+    <div class="pipe">
+      <div><b>1 · Higgsfield</b>Look and art direction. Photoreal burger keyframes and ingredient references, clean 2D mascot art (poses, expressions, layered parts), 2 short video loops.<br><br><i>Uses credits.</i></div>
+      <div><b>2 · Blender</b>Builds the real burger: every ingredient modelled and textured. Renders the hero scroll film and signature turntables as frame sequences. Exports light 3D models for the builder.<br><br><i>0 credits, artist time.</i></div>
+      <div><b>3 · Rive</b>Turns Sjefen into a live, rigged character with a state machine: idle, blink, eye tracking, wave, smash, cool, oops, cheer. Reacts to site events in real time.<br><br><i>0 credits, animator time.</i></div>
+      <div><b>4 · Website</b>Next.js, GSAP ScrollTrigger + Lenis for scroll, canvas for frame sequences, Three.js for the 3D builder, Rive runtime for Sjefen. Connected to the existing ordering backend.</div>
+    </div>
+    <div class="cols" style="margin-top:20px">
+      <div class="card rec"><h3>Why the hero film is Blender, not AI video</h3>
+        <ul><li><b>Cost:</b> one 10 s Seedance clip at 1080p is 160 credits. We need 16:9 and 9:16 plus retries: 600+ credits, more than the whole budget.</li>
+        <li><b>Control:</b> scroll-scrubbing needs exact timing (lid at 20%, explode at 60%). AI video can't hit that reliably, and layers often morph.</li>
+        <li><b>Consistency:</b> the hero, the signature turntables and the builder all use the same Blender burger, so it looks like one product everywhere.</li></ul></div>
+      <div class="card"><h3>Biggest realism factor</h3>
+        <p>The burger will only look truly real (and truly like <i>The Shack's</i> burgers) if Blender has good reference. Best: <b>20 to 30 phone photos of real Shack burgers and ingredients</b> from one location. Higgsfield fills gaps and sets the mood, but real photos beat any AI reference for food.</p></div>
+    </div>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="sec">
+    <div class="sec-head"><span class="num">12</span><h2>Higgsfield credit budget</h2><span class="sub">prices checked live with Higgsfield today · balance 949.99</span></div>
+    <table>
+      <tr><th>#</th><th>Item</th><th>Model</th><th class="n">Unit</th><th class="n">Qty</th><th class="n">Credits</th></tr>
+      <tr><td colspan="6"><b>A · Sjefen mascot art</b></td></tr>
+      <tr><td>A1</td><td>Clean 2D hero pose, 4 variations</td><td>Nano Banana 2 · 2k</td><td class="n">2</td><td class="n">4</td><td class="n">8</td></tr>
+      <tr><td>A2</td><td>Final hero pose at 4k</td><td>Nano Banana 2 · 4k</td><td class="n">3</td><td class="n">1</td><td class="n">3</td></tr>
+      <tr><td>A3</td><td>Clean turnaround sheet (front, 3/4, side, back), 2 tries</td><td>Nano Banana 2 · 2k</td><td class="n">2</td><td class="n">2</td><td class="n">4</td></tr>
+      <tr><td>A4</td><td>Expression sheet (8 expressions), 2 tries</td><td>Nano Banana 2 · 2k</td><td class="n">2</td><td class="n">2</td><td class="n">4</td></tr>
+      <tr><td>A5</td><td>Pose library for the 5 moments (preloader, builder x3, Legend, footer, micro), 2 tries each</td><td>Nano Banana 2 · 2k</td><td class="n">2</td><td class="n">14</td><td class="n">28</td></tr>
+      <tr><td>A6</td><td>Split body parts into layers for Rive rigging</td><td>NB3 Layer Separation</td><td class="n">2</td><td class="n">6</td><td class="n">12</td></tr>
+      <tr><td>A7</td><td>Vector versions of key art (logo-ready)</td><td>Recraft V4.1 vector</td><td class="n">2.5</td><td class="n">4</td><td class="n">10</td></tr>
+      <tr class="sub"><td></td><td colspan="4">Subtotal A</td><td class="n">69</td></tr>
+      <tr><td colspan="6"><b>B · Photoreal burger look-dev (for Blender)</b></td></tr>
+      <tr><td>B1</td><td>Hero film keyframes (box closed, lid open, exploded, assembled), 3 tries each</td><td>GPT Image 2.6 · 2k</td><td class="n">1.25</td><td class="n">12</td><td class="n">15</td></tr>
+      <tr><td>B2</td><td>Ingredient reference sheets (14 ingredients), 2 each</td><td>GPT Image 2.6 · 2k</td><td class="n">1.25</td><td class="n">28</td><td class="n">35</td></tr>
+      <tr><td>B3</td><td>Signature burger hero stills (5 burgers), 2 each</td><td>GPT Image 2.6 · 2k</td><td class="n">1.25</td><td class="n">10</td><td class="n">12.5</td></tr>
+      <tr><td>B4</td><td>Background plates for colour worlds and builder</td><td>GPT Image 2.6 · 2k</td><td class="n">1.25</td><td class="n">6</td><td class="n">7.5</td></tr>
+      <tr class="sub"><td></td><td colspan="4">Subtotal B</td><td class="n">70</td></tr>
+      <tr><td colspan="6"><b>C · Video</b></td></tr>
+      <tr><td>C1</td><td>Manifesto smash-on-grill loop, 5 s, 3 tries</td><td>Kling 3.0 Turbo · 1080p</td><td class="n">10</td><td class="n">3</td><td class="n">30</td></tr>
+      <tr><td>C2</td><td>Macro burger loop (menu overlay), 5 s, 2 tries</td><td>Kling 3.0 Turbo · 1080p</td><td class="n">10</td><td class="n">2</td><td class="n">20</td></tr>
+      <tr><td>C3</td><td>Hero motion look test (reference for Blender animator), 5 s</td><td>Seedance 2.5 · 720p</td><td class="n">35</td><td class="n">1</td><td class="n">35</td></tr>
+      <tr><td>C4</td><td>Sjefen motion style test (how he moves), 5 s, 2 tries</td><td>Kling 3.0 Turbo · 720p</td><td class="n">7.5</td><td class="n">2</td><td class="n">15</td></tr>
+      <tr class="sub"><td></td><td colspan="4">Subtotal C</td><td class="n">100</td></tr>
+      <tr class="sub"><td></td><td colspan="4">Core total (A + B + C)</td><td class="n">239</td></tr>
+      <tr><td>D</td><td>Contingency for retries (~20%)</td><td></td><td class="n"></td><td class="n"></td><td class="n">50</td></tr>
+      <tr class="opt"><td>E</td><td>Optional: AI 3D base meshes for bun and patty to speed up Blender (only if the 3D artist wants them)</td><td>Multi-Image to 3D</td><td class="n">30</td><td class="n">2</td><td class="n">60</td></tr>
+      <tr class="tot"><td></td><td colspan="4">Planned ceiling (core + contingency + optional)</td><td class="n">349</td></tr>
+    </table>
+    <p class="anno" style="position:static;margin-top:10px;font-size:16px">Already spent: 4 credits (rough sketches). Ceiling 349 leaves ~150 headroom under your 500 limit. I'll report spend after every batch.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="num">13</span><h2>Decisions before we start</h2></div>
+    <div class="cols3">
+      <div class="card"><h3>1 · Mascot fixes</h3><p>For the clean version: white gloves instead of blue, keep the black SHACK tee and chunky sneakers, add the LEGENDE tag on the chain. OK?</p></div>
+      <div class="card"><h3>2 · Real photos</h3><p>Can The Shack shoot 20 to 30 phone photos of their burgers and ingredients? It's the single biggest lever for realism.</p></div>
+      <div class="card"><h3>3 · Who does Blender + Rive</h3><p>These are artist hours, not credits: a 3D food artist (Blender) and a Rive animator. In-house at Kilowott or freelance?</p></div>
+    </div>
+  </div>
+
+  <footer>Rough wireframe for discussion only. Mascot images are rough Higgsfield sketches, not final art. Credit prices checked with the Higgsfield CLI on 18 Dec 2026 and may change.</footer>
+</div>
+</body>
+</html>
