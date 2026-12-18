@@ -199,9 +199,9 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:900;line-height:.95;letter-spaci
 .lg-wrap{display:grid;grid-template-columns:1fr .9fr 1fr;gap:40px;align-items:center;max-width:1300px;margin:0 auto;width:100%}
 .lg-title{width:100%;max-width:520px;margin-bottom:22px}
 .lg-copy p{font-size:18px;max-width:400px;margin-bottom:26px}
-.lg-phone{position:relative;justify-self:center;width:min(100%,380px)}
-.lg-phone .ph{width:100%}
-#lgPortal{--s:150px;right:-60px;top:16%;z-index:3}
+.lg-phone{position:relative;justify-self:center;display:grid;place-items:center}
+#lgPortal{--s:clamp(230px,22vw,330px);position:relative;margin-top:calc(var(--s) * .62);z-index:3;cursor:pointer}
+#lgPortal .say{right:auto;left:64%;top:auto;bottom:calc(100% + var(--s) * .3);font-size:17px}
 .tiers{list-style:none;display:grid;gap:12px}
 .tiers li{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.35);border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s,color .4s,transform .4s var(--ease)}
 .tiers b{font:400 22px/1 var(--cond);opacity:.5;padding-top:4px}
@@ -307,14 +307,14 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:900;line-height:.95;letter-spaci
   .w-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
   .w.wide{grid-column:span 2}
   .lg-wrap{grid-template-columns:1fr}
-  #lgPortal{--s:110px;right:-10px}
+  #lgPortal{--s:200px}
   #find{grid-template-columns:1fr}
   .f-mascot{padding-bottom:10px}
   #findPortal{--s:210px}
   #findPortal .say{left:auto;right:0;bottom:calc(100% + var(--s) * .45);transform:none;white-space:normal;width:max-content;max-width:200px;font-size:14px}
   .portal .say{right:auto;left:50%;top:auto;bottom:calc(100% + var(--s) * .35);transform:translateX(-50%)}
   #heroPortal .say{left:auto;right:calc(100% + 6px);top:-4%;bottom:auto;width:max-content;max-width:170px;white-space:normal;font-size:13px}
-  #lgPortal .say{left:auto;right:0;max-width:150px;white-space:normal;font-size:13px}
+  #lgPortal .say{left:auto;right:0;bottom:calc(100% + var(--s) * .45);transform:none;width:max-content;max-width:190px;white-space:normal;font-size:14px}
   .hero-copy p{display:none}
   .ft-top{flex-direction:column;gap:30px;text-align:center}
   .news{margin:0 auto}

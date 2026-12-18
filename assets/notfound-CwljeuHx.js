@@ -1,1 +1,0 @@
-import{g as t}from"./index-BdjCqWC6.js";t.from("#nfImg",{yPercent:70,duration:1,ease:"back.out(1.7)",delay:.3});t.from(".nf-t > *",{y:40,opacity:0,stagger:.1,duration:.8,ease:"power3.out"});t.to("#nfImg",{rotation:3,y:-10,duration:1.6,yoyo:!0,repeat:-1,ease:"sine.inOut",delay:1.3});

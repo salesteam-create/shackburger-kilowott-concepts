@@ -489,16 +489,6 @@ $('#confirm').addEventListener('click', e => { if (e.target.id === 'confirm') cl
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#confirm').hidden) closeConfirm() })
 $('#cartBtn').addEventListener('click', () => toast(cart ? `${cart} item${cart > 1 ? 's' : ''} in your order` : 'Your order is empty. Build a burger!'))
 
-/* ---------- 04 SHACK LIFE ---------- */
-gsap.from('.w-head h2, .w-head p, .w-head .kicker', { y: 50, opacity: 0, stagger: .1, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '.w-head', start: 'top 80%' } })
-$$('.w').forEach((w, i) => {
-  gsap.fromTo(w, { clipPath: 'inset(100% 0 0 0 round 26px)', y: 60 }, { clipPath: 'inset(0% 0 0 0 round 26px)', y: 0, duration: 1.1, ease: 'power4.out', delay: (i % 4) * .08, scrollTrigger: { trigger: w, start: 'top 92%' } })
-  const v = $('video', w)
-  if (v) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}) } else v.pause() }, { rootMargin: '200px' }).observe(w)
-  const im = $('img', w)
-  if (im && !RM) gsap.fromTo(im, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } })
-})
-
 /* ---------- 05 LEGENDE ---------- */
 const lgP = new Portal($('#lgPortal'))
 const tiers = $$('#tiers li')
@@ -510,7 +500,7 @@ function setTier(i) {
   lgP.say(tiers[i].dataset.say, tiers[i].dataset.pose, null, 3000)
 }
 gsap.from('.lg-copy > *', { y: 50, opacity: 0, stagger: .12, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '#legend', start: 'top 70%' } })
-gsap.from('.lg-phone .ph', { y: 120, rotation: 8, opacity: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: '#legend', start: 'top 70%' } })
+gsap.from('#lgPortal .disc, #lgPortal .rim', { scale: 0, duration: .8, ease: 'back.out(1.8)', scrollTrigger: { trigger: '#legend', start: 'top 70%' } })
 gsap.from('.tiers li', { x: 60, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '#legend', start: 'top 65%' } })
 if (!MOBILE) {
   ScrollTrigger.create({
