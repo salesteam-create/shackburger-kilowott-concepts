@@ -21,3 +21,7 @@ npm run dev
 - `../source-art/food/`: original 2k transparent PNGs from Higgsfield.
 
 Menu items, prices, deals and locations are sample content for the concept.
+
+## Live preview (GitHub Pages)
+
+GitHub Pages serves the root of `main`. To update it, run `npm run pages` in `site/`, which builds and copies the site to the repo root, then commit and push to `main`.
