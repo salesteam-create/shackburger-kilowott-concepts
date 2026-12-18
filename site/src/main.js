@@ -536,15 +536,25 @@ LOCS.forEach(([n, a]) => {
 })
 gsap.fromTo('#locList li', { x: 50, opacity: 0 }, { x: 0, opacity: 1, stagger: .08, duration: .7, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '#locList', start: 'top 85%' } })
 gsap.from('.f-list h2, .f-list .kicker', { y: 50, opacity: 0, stagger: .1, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '#find', start: 'top 75%' } })
-gsap.from('.f-photo .shot', { y: 80, rotation: -3, opacity: 0, duration: 1.1, ease: 'power4.out', scrollTrigger: { trigger: '#find', start: 'top 75%' } })
-gsap.set('#peek', { yPercent: 100 })
-ScrollTrigger.create({
-  trigger: '.f-photo', start: 'top 60%', end: 'bottom 20%',
-  onEnter: () => gsap.to('#peek', { yPercent: 0, duration: .9, ease: 'back.out(1.8)', delay: .4 }),
-  onLeave: () => gsap.to('#peek', { yPercent: 100, duration: .4, ease: 'power3.in' }),
-  onEnterBack: () => gsap.to('#peek', { yPercent: 0, duration: .9, ease: 'back.out(1.8)' }),
-  onLeaveBack: () => gsap.to('#peek', { yPercent: 100, duration: .4, ease: 'power3.in' })
+const findP = new Portal($('#findPortal'))
+const findLines = [['wow', 'Four hot plates and counting!'], ['spatula', 'Fresh smash, every single order.'], ['think', 'Closest one? Tap a Shack.'], ['dance', 'See you there!']]
+let fl = 0
+const pokeFind = () => { const [p, t] = findLines[fl++ % findLines.length]; findP.say(t, p, 'point') }
+$('#findPortal').addEventListener('click', pokeFind)
+$('#findPortal').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokeFind() } })
+$$('#locList li').forEach((li, i) => {
+  const n = LOCS[i][0]
+  const line = () => findP.say(openNow ? n + ' is open. Go go go!' : n + ' fires up at ' + (sunday ? '13' : '11') + '.', i % 2 ? 'point' : 'hello', 'point', 1800)
+  li.addEventListener('mouseenter', line); li.addEventListener('click', line)
 })
+ScrollTrigger.create({
+  trigger: '.f-mascot', start: 'top 65%', end: 'bottom 15%',
+  onEnter: () => { findP.show(.2); setTimeout(() => findP.say('Hungry? Pick your Shack.', 'point', 'point'), 900) },
+  onEnterBack: () => findP.show(),
+  onLeave: () => findP.hide(), onLeaveBack: () => findP.hide()
+})
+gsap.from('#findPortal .disc, #findPortal .rim', { scale: 0, duration: .8, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.f-mascot', start: 'top 75%' } })
+if (!RM && !MOBILE) $('#find').addEventListener('pointermove', e => findP.lean(e.clientX))
 
 /* ---------- footer ---------- */
 gsap.from('.ft-word img', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: '.ft-word', start: 'top 95%' } })
