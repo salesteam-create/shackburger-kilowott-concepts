@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shack: Mascot Rough Sketches v0.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f7f3ea;--ink:#2b2b2b;--mute:#8a8478;--note:#2f5bd3;--yel:#ffc414;--coral:#ec6a58;--blk:#111}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;
+    background-image:linear-gradient(#e9e2d3 1px,transparent 1px);background-size:100% 30px}
+  .wrap{max-width:1240px;margin:0 auto;padding:44px 28px 90px}
+  .label{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--mute);font-weight:800}
+  h1{font-family:'Archivo Black';font-size:50px;line-height:.95;margin:8px 0 12px}
+  h2{font-family:'Archivo Black';font-size:26px;margin:0}
+  h3{margin:8px 0 4px;font-size:17px}
+  p,li{line-height:1.55;font-size:15px}
+  .lead{font-size:18px;max-width:860px}
+  .hand{font-family:Kalam,cursive;color:var(--note)}
+  .sec{margin-top:56px}
+  .rule{display:flex;gap:12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+  .num{font-family:'Archivo Black';font-size:14px;background:var(--ink);color:var(--paper);border-radius:4px;padding:3px 8px}
+  .sheet{background:#fffdf7;border:1.5px solid #d8d0bf;border-radius:6px;box-shadow:3px 4px 0 rgba(0,0,0,.08);padding:16px;position:relative}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:950px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+  .main{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
+  @media(max-width:950px){.main{grid-template-columns:1fr}}
+  svg{display:block;width:100%;height:auto}
+  .pick{position:absolute;top:10px;right:12px;font-family:Kalam;font-weight:700;color:#fff;background:var(--coral);border-radius:99px;padding:2px 10px;font-size:14px}
+  .sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .sw span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+  .sw i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block}
+  pre{white-space:pre-wrap;background:#1d1d1d;color:#f1eadb;border-radius:8px;padding:16px;font-size:13px;line-height:1.5}
+  ol li{margin-bottom:6px}
+  footer{margin-top:60px;border-top:1.5px solid var(--ink);padding-top:12px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<!-- pencil wobble filter + reusable sketch parts -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+    </filter>
+    <!-- head: big, round, friendly. Horns rounded. -->
+    <g id="head">
+      <path d="M-70,-50 C-104,-58 -126,-92 -116,-122 C-100,-96 -80,-84 -58,-80" fill="none" stroke="#2b2b2b" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-70,-50 C-90,-60 -78,-76 -58,-80" fill="none" stroke="#2b2b2b" stroke-width="2"/>
+      <path d="M70,-50 C104,-58 126,-92 116,-122 C100,-96 80,-84 58,-80" fill="none" stroke="#2b2b2b" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M70,-50 C90,-60 78,-76 58,-80" fill="none" stroke="#2b2b2b" stroke-width="2"/>
+      <path d="M-74,-28 C-104,-30 -114,-8 -100,4 C-88,12 -72,4 -66,-6" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+      <path d="M74,-28 C104,-30 114,-8 100,4 C88,12 72,4 66,-6" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+      <path d="M-66,-76 C-36,-96 36,-96 66,-76 C86,-40 80,6 62,36 C44,66 -44,66 -62,36 C-80,6 -86,-40 -66,-76 Z" fill="none" stroke="#2b2b2b" stroke-width="3.4"/>
+      <path d="M-30,-88 C-22,-104 -6,-106 0,-94 C6,-106 22,-104 30,-88" fill="none" stroke="#2b2b2b" stroke-width="2.4"/>
+      <ellipse cx="0" cy="34" rx="50" ry="30" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="-17" cy="30" rx="6" ry="8" fill="#2b2b2b"/><ellipse cx="17" cy="30" rx="6" ry="8" fill="#2b2b2b"/>
+    </g>
+    <g id="grin"><path d="M-30,46 C-14,66 14,66 30,46 C14,52 -14,52 -30,46 Z" fill="#fff" stroke="#2b2b2b" stroke-width="2.6"/><path d="M-6,49 V58 M8,49 V57" stroke="#2b2b2b" stroke-width="1.6"/></g>
+    <g id="eyes"><ellipse cx="-26" cy="-26" rx="11" ry="15" fill="#2b2b2b"/><ellipse cx="26" cy="-26" rx="11" ry="15" fill="#2b2b2b"/><circle cx="-22" cy="-31" r="4.5" fill="#fff"/><circle cx="30" cy="-31" r="4.5" fill="#fff"/>
+      <path d="M-42,-50 C-32,-58 -18,-56 -12,-50" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M12,-56 C22,-66 36,-66 44,-58" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="wink"><path d="M-38,-26 C-30,-34 -18,-34 -12,-26" stroke="#2b2b2b" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="-26" rx="11" ry="15" fill="#2b2b2b"/><circle cx="30" cy="-31" r="4.5" fill="#fff"/>
+      <path d="M12,-56 C22,-66 36,-66 44,-58" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="shadesUp"><path d="M-56,-86 H56 L52,-76 C48,-62 24,-62 14,-74 H-14 C-24,-62 -48,-62 -52,-76 Z" fill="none" stroke="#2b2b2b" stroke-width="2.6"/></g>
+    <g id="chain"><path d="M-40,62 C-30,92 30,92 40,62" fill="none" stroke="#2b2b2b" stroke-width="2.4" stroke-dasharray="7 4"/><circle cx="0" cy="96" r="11" fill="none" stroke="#2b2b2b" stroke-width="2.6"/><text x="0" y="100" font-family="Kalam" font-size="11" text-anchor="middle" fill="#2b2b2b">S</text></g>
+    <g id="burger"><path d="M-34,0 C-34,-26 34,-26 34,0 Z" fill="none" stroke="#2b2b2b" stroke-width="2.6"/><path d="M-38,4 H38 M-36,10 C-20,16 20,16 36,10 M-34,16 H34" stroke="#2b2b2b" stroke-width="2.4" fill="none"/><path d="M-32,20 C-32,32 32,32 32,20 Z" fill="none" stroke="#2b2b2b" stroke-width="2.6"/></g>
+    <g id="spat"><path d="M0,0 L0,-60" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/><rect x="-18" y="-98" width="36" height="40" rx="4" fill="none" stroke="#2b2b2b" stroke-width="2.6"/><path d="M-8,-90 V-66 M0,-90 V-66 M8,-90 V-66" stroke="#2b2b2b" stroke-width="1.6"/></g>
+    <g id="glove"><circle r="13" fill="#fff" stroke="#2b2b2b" stroke-width="2.6"/><path d="M-5,-10 V-2 M2,-11 V-2" stroke="#2b2b2b" stroke-width="1.6"/></g>
+    <g id="shoe"><path d="M-30,0 C-30,-14 20,-16 24,2 C24,10 -30,10 -30,0 Z" fill="none" stroke="#2b2b2b" stroke-width="2.6"/><path d="M-30,6 H24" stroke="#2b2b2b" stroke-width="2"/></g>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="label">Mascot rough sketches · v0.2 · before Higgsfield generation</div>
+  <h1>Sjefen: rough sketches</h1>
+  <p class="lead">Rough pencil sketches to agree on <b>pose, proportions and style</b> before we spend Higgsfield credits. Compared with v0.1 he's now <b>more fun and vibrant</b>: bigger head, a cheeky grin and a mid-jump pose. The nose ring is gone, so he reads as friendly, not like a farm animal.</p>
+
+  <!-- MAIN SKETCH -->
+  <div class="sec">
+    <div class="rule"><span class="num">01</span><h2>Hero pose: "Order's up!"</h2></div>
+    <div class="main">
+      <div class="sheet">
+        <svg viewBox="-260 -230 520 560" filter="url(#pencil)">
+          <!-- construction lines -->
+          <g stroke="#c9c1b0" stroke-width="1" fill="none" stroke-dasharray="4 5">
+            <circle cx="0" cy="-10" r="96"/><line x1="-230" y1="290" x2="230" y2="290"/>
+            <line x1="0" y1="-210" x2="0" y2="300"/><line x1="-230" y1="86" x2="230" y2="86"/>
+          </g>
+          <g transform="rotate(-6)">
+            <!-- body: small bean torso, tee -->
+            <path d="M-46,64 C-62,120 -56,160 -40,184 H40 C56,160 62,120 46,64" fill="none" stroke="#2b2b2b" stroke-width="3.2"/>
+            <path d="M-46,74 L-70,96 M46,74 L70,96" stroke="#2b2b2b" stroke-width="2.4"/>
+            <text x="0" y="140" font-family="Archivo Black" font-size="17" text-anchor="middle" fill="none" stroke="#2b2b2b" stroke-width="1">SHACK</text>
+            <!-- arm up holding burger -->
+            <path d="M50,92 C96,70 120,20 118,-30" fill="none" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round"/>
+            <use href="#glove" x="118" y="-34"/>
+            <use href="#burger" x="122" y="-70"/>
+            <!-- arm with spatula -->
+            <path d="M-50,92 C-96,104 -118,80 -126,52" fill="none" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round"/>
+            <g transform="translate(-128,50) rotate(-28)"><use href="#spat"/></g>
+            <use href="#glove" x="-126" y="52"/>
+            <!-- legs mid-jump -->
+            <path d="M-24,184 C-30,214 -56,228 -70,248" fill="none" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round"/>
+            <path d="M24,184 C34,210 40,236 36,262" fill="none" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round"/>
+            <g transform="translate(-84,252) rotate(-20)"><use href="#shoe"/></g>
+            <g transform="translate(38,268)"><use href="#shoe"/></g>
+            <!-- head -->
+            <use href="#head"/><use href="#wink"/><use href="#grin"/><use href="#shadesUp"/><use href="#chain"/>
+            <!-- motion -->
+            <path d="M150,-112 l14,-10 M160,-90 l18,-4 M136,-126 l6,-16" stroke="#2b2b2b" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M-160,40 l-14,-6 M-156,64 l-18,2" stroke="#2b2b2b" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="-10" cy="290" rx="120" ry="10" fill="none" stroke="#2b2b2b" stroke-width="1.6"/>
+          <!-- annotations -->
+          <g font-family="Kalam" font-size="15" fill="#2f5bd3">
+            <text x="-252" y="-180">shades pushed up</text><text x="-252" y="-163">on horns = "off duty cool"</text>
+            <path d="M-120,-168 C-90,-160 -70,-120 -50,-106" stroke="#2f5bd3" stroke-width="1.6" fill="none"/>
+            <text x="118" y="-196">signature burger</text><text x="118" y="-179">held up like a trophy</text>
+            <text x="-252" y="150">spatula = he</text><text x="-252" y="167">runs the grill</text>
+            <text x="112" y="40">wink + one</text><text x="112" y="57">eyebrow up</text>
+            <path d="M110,34 C80,20 70,0 56,-18" stroke="#2f5bd3" stroke-width="1.6" fill="none"/>
+            <text x="100" y="190">gold chain with "S"</text><text x="100" y="207">(Legend nod)</text>
+            <path d="M98,186 C60,170 30,120 14,100" stroke="#2f5bd3" stroke-width="1.6" fill="none"/>
+            <text x="-252" y="236">mid-jump, sneakers</text><text x="-252" y="253">= energy, not stiff</text>
+            <text x="120" y="300">~2.5 heads tall</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h3>What changed from v0.1</h3>
+        <ul>
+          <li><b>Proportions:</b> head is about 40% of his height, so he looks cuter and reads well small (app icon, sticker).</li>
+          <li><b>Expression:</b> wink, grin, raised eyebrow. Cheeky, not grumpy.</li>
+          <li><b>Pose:</b> jumping, burger held up, spatula out. He looks like he's serving you.</li>
+          <li><b>Nose ring removed:</b> friendlier, and avoids an animal-welfare reading.</li>
+          <li><b>Shades on horns:</b> keeps the Legend badge link without hiding the eyes, which carry most of the emotion.</li>
+        </ul>
+        <h3>Colour plan (for the clean 2D version)</h3>
+        <div class="sw">
+          <span><i style="background:#fff"></i>Face</span>
+          <span><i style="background:#f4b9ab"></i>Muzzle</span>
+          <span><i style="background:#111"></i>Tee, outline</span>
+          <span><i style="background:#ffc414"></i>Chain, "SHACK"</span>
+          <span><i style="background:#ec6a58"></i>Sneakers, shades</span>
+        </div>
+        <p class="hand" style="font-size:16px;margin-top:12px">Backgrounds in Shack yellow or coral so he pops on Instagram.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STYLE OPTIONS -->
+  <div class="sec">
+    <div class="rule"><span class="num">02</span><h2>Pick a 2D style</h2><span class="hand" style="margin-left:auto">same character, three finishes</span></div>
+    <div class="grid3">
+      <div class="sheet"><span class="pick">my pick</span>
+        <svg viewBox="-150 -140 300 300" filter="url(#pencil)">
+          <rect x="-140" y="-130" width="280" height="280" rx="18" fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <g transform="scale(.85)"><use href="#head"/><use href="#wink"/><use href="#grin"/><use href="#shadesUp"/></g>
+          <path d="M-90,-90 C-110,-60 -112,60 -90,100 M90,-90 C110,-60 112,60 90,100" stroke="#2b2b2b" stroke-width="1.4" fill="none"/>
+          <text x="-130" y="140" font-family="Kalam" font-size="14" fill="#2f5bd3">thick outline + white sticker border</text>
+        </svg>
+        <h3>A. Bold sticker style</h3>
+        <p>Thick even outlines, flat colours, one soft highlight, white die-cut border. Closest to your Molten reference. Works on packaging, stickers and Instagram.</p>
+      </div>
+      <div class="sheet">
+        <svg viewBox="-150 -140 300 300" filter="url(#pencil)">
+          <g transform="scale(.85)"><use href="#head"/>
+            <path d="M-40,-44 C-40,-10 -12,-10 -12,-44 C-12,-60 -40,-60 -40,-44 Z M12,-44 C12,-10 40,-10 40,-44 C40,-60 12,-60 12,-44 Z" fill="none" stroke="#2b2b2b" stroke-width="2.6"/>
+            <path d="M-34,-36 h14 v14 l-7,-4 z M18,-36 h14 v14 l-7,-4 z" fill="#2b2b2b"/>
+            <use href="#grin"/></g>
+          <text x="-130" y="140" font-family="Kalam" font-size="14" fill="#2f5bd3">pie-cut eyes, 1930s cartoon</text>
+        </svg>
+        <h3>B. Retro rubber-hose</h3>
+        <p>1930s cartoon: pie-cut eyes, bendy limbs, slight vintage print texture. Very charming, but more "nostalgic" than "vibrant".</p>
+      </div>
+      <div class="sheet">
+        <svg viewBox="-150 -140 300 300" filter="url(#pencil)">
+          <path d="M-70,-60 L-110,-110 L-60,-80 Z M70,-60 L110,-110 L60,-80 Z" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+          <rect x="-70" y="-80" width="140" height="130" rx="40" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+          <rect x="-50" y="10" width="100" height="56" rx="26" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+          <circle cx="-28" cy="-26" r="9" fill="#2b2b2b"/><circle cx="28" cy="-26" r="9" fill="#2b2b2b"/>
+          <circle cx="-16" cy="38" r="5" fill="#2b2b2b"/><circle cx="16" cy="38" r="5" fill="#2b2b2b"/>
+          <text x="-130" y="140" font-family="Kalam" font-size="14" fill="#2f5bd3">no outline, geometric shapes</text>
+        </svg>
+        <h3>C. Flat geometric</h3>
+        <p>Simple shapes, no outlines, modern app feel. Clean and easy to animate, but less personality and closer to many tech brands.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPRESSIONS -->
+  <div class="sec">
+    <div class="rule"><span class="num">03</span><h2>Expression thumbnails</h2></div>
+    <div class="grid4">
+      <div class="sheet"><svg viewBox="-130 -130 260 240" filter="url(#pencil)"><use href="#head"/><use href="#eyes"/><use href="#grin"/></svg><h3>Hei!</h3><p>Welcome, homepage, loader</p></div>
+      <div class="sheet"><svg viewBox="-130 -130 260 240" filter="url(#pencil)"><use href="#head"/>
+        <path d="M-40,-40 l26,10 M40,-40 l-26,10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/><ellipse cx="-24" cy="-18" rx="7" ry="9" fill="#2b2b2b"/><ellipse cx="24" cy="-18" rx="7" ry="9" fill="#2b2b2b"/>
+        <path d="M-20,52 H20" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></svg><h3>Focused</h3><p>Smashing patties, builder</p></div>
+      <div class="sheet"><svg viewBox="-130 -130 260 240" filter="url(#pencil)"><use href="#head"/>
+        <path d="M-56,-40 H56 L52,-30 C48,-12 24,-12 14,-26 H-14 C-24,-12 -48,-12 -52,-30 Z" fill="#2b2b2b"/><use href="#grin"/></svg><h3>Legend</h3><p>Rewards, level up</p></div>
+      <div class="sheet"><svg viewBox="-130 -130 260 240" filter="url(#pencil)"><use href="#head"/>
+        <ellipse cx="-26" cy="-26" rx="13" ry="18" fill="none" stroke="#2b2b2b" stroke-width="3"/><ellipse cx="26" cy="-26" rx="13" ry="18" fill="none" stroke="#2b2b2b" stroke-width="3"/><circle cx="-26" cy="-22" r="6" fill="#2b2b2b"/><circle cx="26" cy="-22" r="6" fill="#2b2b2b"/>
+        <ellipse cx="0" cy="56" rx="10" ry="8" fill="none" stroke="#2b2b2b" stroke-width="2.6"/><path d="M64,-60 q8,14 0,22 q-8,-8 0,-22" fill="none" stroke="#2b2b2b" stroke-width="2"/></svg><h3>Oops</h3><p>404, sold out, errors</p></div>
+    </div>
+  </div>
+
+  <!-- NEXT -->
+  <div class="sec">
+    <div class="rule"><span class="num">04</span><h2>Once you approve: Higgsfield plan</h2></div>
+    <ol>
+      <li><b>Model:</b> Nano Banana 2, Higgsfield's default for cartoon characters. I'll use this sketch and the current bull logo as image references.</li>
+      <li><b>Round 1:</b> 4 variations of the hero pose in the chosen style, on Shack yellow.</li>
+      <li><b>Round 2:</b> once one is picked, a character turnaround (front, 3/4, side) and the 4 expressions, using the chosen image as the reference so he stays consistent.</li>
+      <li><b>Optional:</b> a short animated loop (wink + burger toss) for the site preloader.</li>
+    </ol>
+    <p><b>Draft prompt (style A):</b></p>
+    <pre>Clean 2D cartoon mascot character for a smash burger restaurant. A friendly, cheeky white bull with rounded white horns, big head (about 2.5 heads tall total), pink muzzle with two dark nostrils, winking with one eyebrow raised and a big confident grin. Coral-red sunglasses pushed up on his forehead between the horns. Gold chain necklace with a round "S" pendant. Wears a black t-shirt with "SHACK" in bold yellow letters, white cartoon gloves, coral-red sneakers. Mid-jump, one hand holding a juicy burger up like a trophy, the other holding a steel grill spatula. Bold sticker style: thick even black outlines, flat vibrant colours, one soft highlight, white die-cut sticker border. Solid bright yellow (#FFC414) background. Fun, energetic, friendly, not aggressive. No text other than "SHACK".</pre>
+  </div>
+
+  <footer>Rough sketches for direction only. Final artwork via Higgsfield after approval, then refined by a designer if needed.</footer>
+</div>
+</body>
+</html>
