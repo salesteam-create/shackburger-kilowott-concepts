@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Shack: Wireframe v0.2 with Sjefen</title>
+<title>The Shack: Wireframe v0.3 with Sjefen</title>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{--paper:#f4f1ea;--ink:#1b1b1b;--line:#2a2a2a;--mute:#8a857b;--box:#dcd7cc;--box2:#c9c3b6;--yel:#ffc414;--red:#e8573f;--note:#2f5bd3}
@@ -24,7 +24,7 @@
   .num{font-family:'Archivo Black';font-size:15px;background:var(--ink);color:var(--paper);border-radius:4px;padding:3px 8px;white-space:nowrap}
   .sec-head .sub{color:var(--mute);font-size:14px;margin-left:auto}
   .mtag{display:inline-flex;align-items:center;gap:6px;background:var(--yel);border:1.5px solid var(--line);border-radius:99px;padding:2px 10px 2px 4px;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle}
-  .mtag img{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#fff}
+  .mtag img{width:22px;height:22px;border-radius:6px;object-fit:cover;background:var(--yel)}
   .row{display:grid;grid-template-columns:1fr 230px 300px;gap:22px;align-items:start}
   @media(max-width:1100px){.row{grid-template-columns:1fr}}
   .desk,.mob{background:#fff;border:2px solid var(--line);border-radius:10px;position:relative;overflow:hidden;box-shadow:4px 5px 0 rgba(0,0,0,.12)}
@@ -53,7 +53,7 @@
   .tag.r{background:#6d4aff;color:#fff}
   /* mascot images */
   .masc{position:absolute;z-index:5;object-fit:contain;pointer-events:none}
-  .head{position:absolute;z-index:5;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:#fff}
+  .head{position:absolute;z-index:5;border-radius:18%;object-fit:cover;border:2px solid var(--line);background:var(--yel)}
   .bubble{position:absolute;z-index:6;background:#fff;color:#111;border:2px solid #111;border-radius:14px;padding:5px 9px;font:700 10px Inter;line-height:1.2}
   .bubble:after{content:"";position:absolute;bottom:-8px;left:16px;border:7px solid transparent;border-top-color:#111;border-bottom:0}
   /* photoreal burger stack sketch */
@@ -72,7 +72,7 @@
   .smap div{background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:8px 6px 10px;font-size:11px;font-weight:700;text-align:center;min-height:118px;position:relative}
   .smap div.on{background:var(--yel)}
   .smap div.mini{background:#fff7d6}
-  .smap img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line);display:block;margin:8px auto 0;background:#fff}
+  .smap img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1.5px solid var(--line);display:block;margin:8px auto 0;background:var(--yel)}
   .smap span{display:block;font-weight:400;color:var(--mute);font-size:10px;margin-top:3px}
   @media(max-width:1000px){.smap{grid-template-columns:repeat(4,1fr)}}
   table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;border:2px solid var(--line)}
@@ -114,7 +114,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="label">Wireframe v0.2 · Kilowott for The Shack · with mascot "Sjefen"</div>
+  <div class="label">Wireframe v0.3 · Kilowott for The Shack · with mascot "Sjefen"</div>
   <h1>THE SHACK<br>Scroll experience + Sjefen</h1>
   <p class="lead">Same scroll story we agreed in v0.1, now with Sjefen built in and <b>one seamless flow</b> from top to bottom (see 00b). The <span class="mark">burger stays the star</span> and is rendered photoreal in Blender. Sjefen is a fully animated, interactive 2D character who <b>only shows up at five key moments</b>: loading, building your burger, levelling up as a Legend, the footer, and small reactions like "added to cart". Cartoon bull plus photoreal food is a deliberate contrast that makes both stand out.</p>
   <div class="chips">
@@ -129,18 +129,18 @@
   <div class="sec">
     <div class="sec-head"><span class="num">00</span><h2>Scroll map: where Sjefen appears</h2><span class="sub">yellow = Sjefen moment · cream = tiny cameo · white = no mascot</span></div>
     <div class="smap">
-      <div class="on">Preloader<span>smashing a patty</span><img src="../mascot/higgsfield/crops/m-focused.jpg" alt=""></div>
+      <div class="on">Preloader<span>smashing a patty</span><img src="../mascot/clean/crops/m-focused.jpg" alt=""></div>
       <div>01 Hero film<span>photoreal burger only</span></div>
       <div>02 Manifesto<span>type + smash loop</span></div>
       <div>03 Signature<span>colour worlds</span></div>
-      <div class="on">04 Build with Sjefen<span>main interaction</span><img src="../mascot/higgsfield/crops/m-happy.jpg" alt=""></div>
+      <div class="on">04 Build with Sjefen<span>main interaction</span><img src="../mascot/clean/crops/m-happy.jpg" alt=""></div>
       <div>05 Sides<span>quick add</span></div>
       <div class="mini">06 Deals<span>seasonal outfit (optional)</span></div>
-      <div class="on">07 Bli Legende<span>levels up on scroll</span><img src="../mascot/higgsfield/crops/m-cool.jpg" alt=""></div>
+      <div class="on">07 Bli Legende<span>levels up on scroll</span><img src="../mascot/clean/crops/m-cool.jpg" alt=""></div>
       <div>08 Locations<span>map</span></div>
       <div>09 Perks<span>student, B2B, gift</span></div>
-      <div class="on">10 Footer<span>peeks + waves</span><img src="../mascot/higgsfield/crops/m-happy.jpg" alt=""></div>
-      <div class="mini">Micro<span>cart, 404, closed</span><img src="../mascot/higgsfield/crops/m-oops.jpg" alt=""></div>
+      <div class="on">10 Footer<span>peeks + waves</span><img src="../mascot/clean/crops/m-happy.jpg" alt=""></div>
+      <div class="mini">Micro<span>cart, 404, closed</span><img src="../mascot/clean/crops/m-oops.jpg" alt=""></div>
     </div>
     <p class="anno" style="position:static;margin-top:10px;font-size:16px">Rule: never a floating "helper" that follows you around the site. He appears, does his thing, then gets out of the way.</p>
   </div>
@@ -163,7 +163,7 @@
         <span class="z" style="top:2160px">08 Locations · 09 Perks</span>
         <span class="z" style="top:2440px">10 Footer</span>
         <!-- preloader -->
-        <img class="o head" src="../mascot/higgsfield/crops/m-focused.jpg" style="left:180px;top:40px;width:80px;height:80px" alt="">
+        <img class="o" src="../mascot/clean/crops/m-focused.png" style="left:176px;top:34px;width:92px" alt="">
         <div class="o" style="left:206px;top:126px;width:28px;height:9px;background:#5a3826;border-radius:40%;border:1.5px solid #111"></div>
         <!-- hero box + burger -->
         <div class="o" style="left:150px;top:420px;width:140px;height:44px;background:#000;border:1.5px solid #555"></div>
@@ -182,20 +182,20 @@
         <!-- builder counter continues through sides/deals -->
         <div class="o" style="left:0;right:0;top:1440px;height:14px;background:#6b4a2b"></div>
         <div class="o stack" style="left:150px;top:1320px;gap:3px"><i class="bunT" style="width:80px;height:26px;opacity:.4"></i><i class="chz" style="width:74px;height:5px"></i><i class="pat" style="width:78px;height:12px"></i><i class="bunB" style="width:74px;height:13px"></i></div>
-        <img class="o" src="../mascot/higgsfield/crops/m-main.png" style="left:250px;top:1270px;width:120px" alt="">
+        <img class="o" src="../mascot/clean/crops/m-main.png" style="left:250px;top:1270px;width:120px" alt="">
         <div class="o" style="left:250px;top:1530px;width:46px;height:40px;background:#e8b04a;border:1.5px solid #111;border-radius:4px"></div>
         <div class="o" style="left:310px;top:1548px;width:26px;height:22px;background:#f1e7cf;border:1.5px solid #111;border-radius:50%"></div>
         <div class="o" style="left:60px;top:1600px;width:150px;height:56px;background:#111;border:1.5px solid var(--yel);border-radius:6px;color:var(--yel);font:800 11px Inter;padding:8px">JULEMENY<br><span style="color:#aaa;font-weight:400">slides in on the counter</span></div>
         <!-- cheese drip wipe into legend -->
         <svg class="o" style="left:0;top:1740px;width:100%;height:80px" viewBox="0 0 440 80" preserveAspectRatio="none"><path d="M0,80 V30 C30,30 30,70 50,70 C70,70 60,20 100,22 C130,24 120,60 150,60 C180,60 170,15 220,18 C260,20 250,72 280,72 C310,72 300,25 340,24 C380,24 370,55 400,55 C425,55 430,30 440,30 V80 Z" fill="#ffc414"/></svg>
-        <img class="o head" src="../mascot/higgsfield/crops/m-cool.jpg" style="left:170px;top:1880px;width:100px;height:100px" alt="">
+        <img class="o" src="../mascot/clean/crops/m-cool.png" style="left:166px;top:1872px;width:110px" alt="">
         <div class="tx" style="left:24px;top:2000px;font-size:22px;color:#111">BLI LEGENDE!</div>
         <!-- pendant becomes pin -->
         <div class="o" style="left:212px;top:2090px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid #111"></div>
         <div class="o" style="left:110px;top:2140px;width:10px;height:10px;border-radius:50%;background:var(--yel);border:2px solid #111"></div>
         <div class="o" style="left:300px;top:2180px;width:10px;height:10px;border-radius:50%;background:var(--yel);border:2px solid #111"></div>
         <div class="o" style="left:24px;top:2250px;right:24px;height:60px;display:flex;gap:8px"><div style="flex:1;background:#fff;border:1.5px solid #111;border-radius:6px"></div><div style="flex:1;background:#fff;border:1.5px solid #111;border-radius:6px"></div><div style="flex:1;background:#fff;border:1.5px solid #111;border-radius:6px"></div></div>
-        <img class="o" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:250px;top:2470px;width:80px;border-radius:50% 50% 0 0" alt="">
+        <img class="o" src="../mascot/clean/crops/m-happy.png" style="left:250px;top:2462px;width:80px" alt="">
         <div class="tx" style="left:16px;top:2530px;font-size:50px;color:#2a2a2a">THE SHACK</div>
         <!-- carry lines -->
         <div class="carry" style="top:128px;height:120px"></div>
@@ -229,11 +229,11 @@
 
   <!-- PRELOADER -->
   <div class="sec">
-    <div class="sec-head"><span class="num">P</span><h2>Preloader: "Sjefen is firing up the grill"<span class="mtag"><img src="../mascot/higgsfield/crops/m-focused.jpg" alt="">Sjefen</span></h2><span class="sub">2 to 4 s while the burger frames load</span></div>
+    <div class="sec-head"><span class="num">P</span><h2>Preloader: "Sjefen is firing up the grill"<span class="mtag"><img src="../mascot/clean/crops/m-focused.jpg" alt="">Sjefen</span></h2><span class="sub">2 to 4 s while the burger frames load</span></div>
     <div class="row">
       <div><div class="label">Desktop</div>
         <div class="desk dark">
-          <img class="masc" src="../mascot/higgsfield/crops/m-focused.jpg" style="left:39%;top:14%;width:22%;border-radius:50%;border:2px solid #555" alt="">
+          <img class="masc" src="../mascot/clean/crops/m-focused.png" style="left:39%;top:12%;width:22%" alt="">
           <div class="bx" style="left:35%;top:62%;width:30%;height:3%;background:#333;border:0;border-radius:99px"></div>
           <div class="bx" style="left:35%;top:62%;width:19%;height:3%;background:var(--yel);border:0;border-radius:99px"></div>
           <div class="t" style="left:0;right:0;top:69%;text-align:center;font-size:22px;color:var(--yel)">64%</div>
@@ -242,7 +242,7 @@
         </div></div>
       <div><div class="label">Mobile</div>
         <div class="mob dark">
-          <img class="masc" src="../mascot/higgsfield/crops/m-focused.jpg" style="left:20%;top:26%;width:60%;border-radius:50%" alt="">
+          <img class="masc" src="../mascot/clean/crops/m-focused.png" style="left:20%;top:22%;width:60%" alt="">
           <div class="bx" style="left:20%;top:58%;width:60%;height:1.5%;background:var(--yel);border:0;border-radius:99px"></div>
           <div class="t" style="left:0;right:0;top:62%;text-align:center;font-size:18px;color:var(--yel)">64%</div>
         </div></div>
@@ -289,7 +289,7 @@
 
   <!-- 04 BUILDER -->
   <div class="sec">
-    <div class="sec-head"><span class="num">04</span><h2>Build with Sjefen<span class="mtag"><img src="../mascot/higgsfield/crops/m-happy.jpg" alt="">main moment</span></h2><span class="sub">the centrepiece · pinned section + /build page</span></div>
+    <div class="sec-head"><span class="num">04</span><h2>Build with Sjefen<span class="mtag"><img src="../mascot/clean/crops/m-happy.jpg" alt="">main moment</span></h2><span class="sub">the centrepiece · pinned section + /build page</span></div>
     <div class="row">
       <div><div class="label">Desktop · step "Pimp it"</div>
         <div class="desk dark">
@@ -305,9 +305,9 @@
           </div>
           <div class="anno" style="left:5%;top:14%">photoreal 3D burger<br>(Blender models, live)<br>drag to rotate 360°</div>
           <!-- mascot -->
-          <img class="masc" src="../mascot/higgsfield/crops/m-main.png" style="left:57%;top:16%;width:19%" alt="">
-          <div class="bubble" style="left:56%;top:12%">Tomato? Fresh choice. 🍅</div>
-          <div class="anno" style="left:76%;top:34%">Sjefen tosses each<br>ingredient onto<br>the stack</div>
+          <img class="masc" src="../mascot/clean/crops/m-main.png" style="left:55%;top:27%;width:19%" alt="">
+          <div class="bubble" style="left:47%;top:20%">Tomato? Fresh choice. 🍅</div>
+          <div class="anno" style="left:76%;top:46%">Sjefen tosses each<br>ingredient onto<br>the stack</div>
           <!-- ingredient tray -->
           <div style="position:absolute;left:4%;right:4%;bottom:3%;height:12%;display:flex;gap:1.5%;z-index:6">
             <div style="flex:1;border:1.5px solid var(--yel);border-radius:8px;font-size:9px;font-weight:700;color:var(--yel);display:flex;align-items:center;justify-content:center">Bacon +25</div>
@@ -319,13 +319,13 @@
           </div>
           <div class="anno" style="left:30%;bottom:16%">drag a chip onto the burger, or tap it</div>
           <div class="hand" style="position:absolute;right:4%;top:12%;font:700 10px Kalam;color:#aaa">Bun ✓ · Patty ✓ · Cheese ✓ · <span style="color:var(--yel)">Pimp</span> · Sauce · Name</div>
-          <div class="pin" style="left:28%;top:20%">1</div><div class="pin" style="left:62%;top:9.5%">2</div><div class="pin" style="left:2%;bottom:17%">3</div>
+          <div class="pin" style="left:28%;top:20%">1</div><div class="pin" style="left:45%;top:18%">2</div><div class="pin" style="left:2%;bottom:17%">3</div>
         </div></div>
       <div><div class="label">Mobile</div>
         <div class="mob dark">
           <div class="nav" style="color:#eee;height:6%"><div class="logo"></div><div class="sp"></div><span class="pill y">237,-</span></div>
           <div class="stack" style="left:42%;top:14%;gap:3px"><i class="bunT" style="width:90px;height:30px;opacity:.35"></i><i class="let" style="width:94px;height:8px"></i><i class="bac" style="width:90px;height:7px"></i><i class="chz" style="width:86px;height:6px"></i><i class="pat" style="width:90px;height:14px"></i><i class="bunB" style="width:86px;height:15px"></i></div>
-          <img class="masc" src="../mascot/higgsfield/crops/m-main.png" style="right:2%;top:24%;width:36%" alt="">
+          <img class="masc" src="../mascot/clean/crops/m-main.png" style="right:2%;top:24%;width:36%" alt="">
           <div class="bubble" style="left:6%;top:41%">Respect. 🔥</div>
           <div class="bx" style="left:0;right:0;bottom:0;height:42%;background:#2a2a2a;border:0;border-radius:18px 18px 0 0"></div>
           <div class="t" style="left:8%;bottom:33%;font-size:12px;color:#eee">4 · Pimp it</div>
@@ -358,7 +358,7 @@
 
   <!-- 05-07 -->
   <div class="sec">
-    <div class="sec-head"><span class="num">05–07</span><h2>Sides · Deals · Bli Legende<span class="mtag"><img src="../mascot/higgsfield/crops/m-cool.jpg" alt="">Legend</span></h2><span class="sub">Sjefen only in Legende (+ optional seasonal cameo)</span></div>
+    <div class="sec-head"><span class="num">05–07</span><h2>Sides · Deals · Bli Legende<span class="mtag"><img src="../mascot/clean/crops/m-cool.jpg" alt="">Legend</span></h2><span class="sub">Sjefen only in Legende (+ optional seasonal cameo)</span></div>
     <div class="row">
       <div><div class="label">Desktop · Bli Legende, mid-scroll</div>
         <div class="desk" style="background:var(--yel)">
@@ -366,9 +366,9 @@
           <div class="ln" style="left:5%;top:24%;width:30%;background:#111;opacity:.3"></div>
           <!-- tiers -->
           <div style="position:absolute;left:5%;right:5%;top:34%;height:44%;display:flex;gap:3%;z-index:2">
-            <div style="flex:1;background:#fff;border:2px solid #111;border-radius:10px;opacity:.55;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:13px">1 · Kalv</div><img class="head" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:25%;top:10%;width:50%;aspect-ratio:1" alt=""></div>
-            <div style="flex:1;background:#fff;border:2px solid #111;border-radius:10px;opacity:.55;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:13px">2 · Okse</div><img class="head" src="../mascot/higgsfield/crops/m-focused.jpg" style="left:25%;top:10%;width:50%;aspect-ratio:1" alt=""></div>
-            <div style="flex:1.3;background:#111;border:2px solid #111;border-radius:10px;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:15px;color:var(--yel)">3 · LEGENDE</div><img class="head" src="../mascot/higgsfield/crops/m-cool.jpg" style="left:22%;top:6%;width:56%;aspect-ratio:1;border-color:var(--yel)" alt=""></div>
+            <div style="flex:1;background:#fff;border:2px solid #111;border-radius:10px;opacity:.55;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:13px">1 · Kalv</div><img class="head" src="../mascot/clean/crops/m-happy.jpg" style="left:25%;top:10%;width:50%;aspect-ratio:1" alt=""></div>
+            <div style="flex:1;background:#fff;border:2px solid #111;border-radius:10px;opacity:.55;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:13px">2 · Okse</div><img class="head" src="../mascot/clean/crops/m-thumbs.jpg" style="left:25%;top:10%;width:50%;aspect-ratio:1" alt=""></div>
+            <div style="flex:1.3;background:#111;border:2px solid #111;border-radius:10px;position:relative"><div class="t" style="left:8%;bottom:8%;font-size:15px;color:var(--yel)">3 · LEGENDE</div><img class="head" src="../mascot/clean/crops/m-cool.jpg" style="left:22%;top:6%;width:56%;aspect-ratio:1;border-color:var(--yel)" alt=""></div>
           </div>
           <div class="bx" style="left:5%;top:84%;width:60%;height:3%;background:#fff;border:1.5px solid #111;border-radius:99px"></div>
           <div class="bx" style="left:5%;top:84%;width:42%;height:3%;background:#111;border:0;border-radius:99px"></div>
@@ -378,7 +378,7 @@
       <div><div class="label">Mobile</div>
         <div class="mob" style="background:var(--yel)">
           <div class="t" style="left:8%;top:6%;font-size:18px">BLI<br>LEGENDE!</div>
-          <img class="head" src="../mascot/higgsfield/crops/m-cool.jpg" style="left:22%;top:22%;width:56%;aspect-ratio:1" alt="">
+          <img class="head" src="../mascot/clean/crops/m-cool.jpg" style="left:22%;top:22%;width:56%;aspect-ratio:1" alt="">
           <div class="t" style="left:0;right:0;top:52%;text-align:center;font-size:14px">LEGENDE</div>
           <div class="hand" style="position:absolute;left:8%;right:8%;top:58%;font:12px Kalam;text-align:center">6 / 10 visits to free burger</div>
           <div class="btn" style="left:10%;right:10%;bottom:6%;height:26px;background:#111;color:var(--yel)">Join free</div>
@@ -390,7 +390,7 @@
 
   <!-- 08-10 -->
   <div class="sec">
-    <div class="sec-head"><span class="num">08–10</span><h2>Locations · Perks · Footer<span class="mtag"><img src="../mascot/higgsfield/crops/m-happy.jpg" alt="">footer</span></h2></div>
+    <div class="sec-head"><span class="num">08–10</span><h2>Locations · Perks · Footer<span class="mtag"><img src="../mascot/clean/crops/m-happy.jpg" alt="">footer</span></h2></div>
     <div class="row">
       <div><div class="label">Desktop · footer</div>
         <div class="desk">
@@ -400,20 +400,20 @@
           <div class="t" style="left:6%;top:9%;font-size:12px">-20% STUDENT</div><div class="t" style="left:37.5%;top:9%;font-size:12px">COMPANY DEAL</div><div class="t" style="left:69%;top:9%;font-size:12px">GIFT CARD</div>
           <div class="bx" style="left:0;right:0;top:38%;bottom:0;background:#111;border:0"></div>
           <div class="ln" style="left:6%;top:44%;width:12%"></div><div class="ln" style="left:6%;top:49%;width:10%"></div><div class="ln" style="left:24%;top:44%;width:12%"></div>
-          <img class="masc" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:58%;top:52%;width:15%;border-radius:50% 50% 0 0;z-index:2" alt="">
+          <img class="masc" src="../mascot/clean/crops/m-happy.png" style="left:50%;top:56%;width:15%;z-index:2" alt="">
           <div class="t" style="left:4%;bottom:3%;font-size:70px;color:#2a2a2a;letter-spacing:-2px;z-index:3">THE SHACK</div>
-          <div class="bubble" style="left:72%;top:50%">Ha det! Come back hungry.</div>
-          <div class="anno" style="left:28%;top:56%;color:#9fb7ff">peeks over the wordmark,<br>waves · click = jump + back to top</div>
+          <div class="bubble" style="left:67%;top:56%">Ha det! Come back hungry.</div>
+          <div class="anno" style="left:8%;top:54%;color:#9fb7ff">peeks over the wordmark,<br>waves · click = jump + back to top</div>
         </div></div>
       <div><div class="label">Micro moments</div>
         <div class="mob">
-          <img class="head" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:8%;top:6%;width:26%;aspect-ratio:1" alt="">
+          <img class="head" src="../mascot/clean/crops/m-cheer.jpg" style="left:8%;top:6%;width:26%;aspect-ratio:1" alt="">
           <div class="hand" style="position:absolute;left:38%;top:9%;font:12px Kalam">Added to cart:<br>quick jump</div>
-          <img class="head" src="../mascot/higgsfield/crops/m-oops.jpg" style="left:8%;top:28%;width:26%;aspect-ratio:1" alt="">
+          <img class="head" src="../mascot/clean/crops/m-oops.jpg" style="left:8%;top:28%;width:26%;aspect-ratio:1" alt="">
           <div class="hand" style="position:absolute;left:38%;top:31%;font:12px Kalam">404 / sold out /<br>payment error</div>
-          <img class="head" src="../mascot/higgsfield/crops/m-happy.jpg" style="left:8%;top:50%;width:26%;aspect-ratio:1;filter:grayscale(1) brightness(.8)" alt="">
+          <img class="head" src="../mascot/clean/crops/m-sleepy.jpg" style="left:8%;top:50%;width:26%;aspect-ratio:1" alt="">
           <div class="hand" style="position:absolute;left:38%;top:53%;font:12px Kalam">Store closed:<br>sleeping, "opens 11:00"</div>
-          <img class="head" src="../mascot/higgsfield/crops/m-cool.jpg" style="left:8%;top:72%;width:26%;aspect-ratio:1" alt="">
+          <img class="head" src="../mascot/clean/crops/m-cool.jpg" style="left:8%;top:72%;width:26%;aspect-ratio:1" alt="">
           <div class="hand" style="position:absolute;left:38%;top:75%;font:12px Kalam">Order confirmed:<br>shades on</div>
         </div></div>
       <div class="notes"><b>Locations (08):</b> map + live open status, no mascot. Closed stores show a tiny sleeping Sjefen icon.<br><br><b>Footer (10):</b> the goodbye moment.<br><br><b>Micro moments:</b> small (64 to 120 px) reactions, under 1 s, never blocking the order flow.</div>
@@ -470,7 +470,7 @@
       <tr class="opt"><td>E</td><td>Optional: AI 3D base meshes for bun and patty to speed up Blender (only if the 3D artist wants them)</td><td>Multi-Image to 3D</td><td class="n">30</td><td class="n">2</td><td class="n">60</td></tr>
       <tr class="tot"><td></td><td colspan="4">Planned ceiling (core + contingency + optional)</td><td class="n">349</td></tr>
     </table>
-    <p class="anno" style="position:static;margin-top:10px;font-size:16px">Already spent: 4 credits (rough sketches). Ceiling 349 leaves ~150 headroom under your 500 limit. I'll report spend after every batch.</p>
+    <p class="anno" style="position:static;margin-top:10px;font-size:16px">Already spent: 20 credits (rough sketches 4, hero variations 8, hero fix 2, turnaround 2, expressions plus one fix 4). A1, A3 and A4 are done; A2 was covered by a 2k fix edit, so no 4k render is needed. Ceiling 349 leaves ~150 headroom under your 500 limit. I'll report spend after every batch.</p>
   </div>
 
   <div class="sec">
@@ -482,7 +482,7 @@
     </div>
   </div>
 
-  <footer>Rough wireframe for discussion only. Mascot images are rough Higgsfield sketches, not final art. Credit prices checked with the Higgsfield CLI on 18 Dec 2026 and may change.</footer>
+  <footer>Rough wireframe for discussion only. Mascot art is the approved Sjefen design (sticker outline style). The final animation will be built in Rive from the turnaround and expression sheets. Credit prices checked with the Higgsfield CLI on 18 Dec 2026 and may change.</footer>
 </div>
 </body>
 </html>
